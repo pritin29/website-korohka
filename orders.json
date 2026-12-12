@@ -1,0 +1,112 @@
+{
+  "orders": [
+    {
+      "id": "k-5a51b8",
+      "created": "2026-12-12T17:18:33",
+      "name": "Набор на четверых",
+      "note": "",
+      "status": "new",
+      "items": [
+        "pretzel",
+        "pretzel",
+        "poppy",
+        "pretzel"
+      ]
+    },
+    {
+      "id": "k-1040",
+      "name": "Аня и компания",
+      "note": "на пикник, без кунжута",
+      "items": [
+        "poppy",
+        "poppy",
+        "cherry",
+        "pretzel"
+      ],
+      "status": "ready",
+      "created": "2026-12-12T16:15:15"
+    },
+    {
+      "id": "k-1041",
+      "name": "Тимур",
+      "note": "три кренделя, соль отдельно",
+      "items": [
+        "pretzel",
+        "pretzel",
+        "pretzel"
+      ],
+      "status": "baking",
+      "created": "2026-12-12T16:38:15"
+    },
+    {
+      "id": "k-1042",
+      "name": "Кафе «Ромашка»",
+      "note": "самовывоз к 18:00",
+      "items": [
+        "poppy",
+        "cherry"
+      ],
+      "status": "new",
+      "created": "2026-12-12T16:46:15"
+    },
+    {
+      "id": "k-1043",
+      "name": "Лиза",
+      "note": "день рождения, четыре слойки",
+      "items": [
+        "cherry",
+        "cherry",
+        "cherry",
+        "cherry"
+      ],
+      "status": "picked",
+      "created": "2026-12-11T15:50:15"
+    },
+    {
+      "id": "k-1044",
+      "name": "Кирилл и Настя",
+      "note": "на двоих и запас",
+      "items": [
+        "poppy",
+        "cherry",
+        "pretzel"
+      ],
+      "status": "new",
+      "created": "2026-12-12T16:24:15"
+    },
+    {
+      "id": "k-1045",
+      "name": "Ольга Петровна",
+      "note": "как всегда",
+      "items": [
+        "poppy",
+        "poppy"
+      ],
+      "status": "picked",
+      "created": "2026-12-09T17:10:15"
+    },
+    {
+      "id": "k-1046",
+      "name": "Доставка №218",
+      "note": "курьер в 17:40",
+      "items": [
+        "cherry",
+        "pretzel",
+        "cherry",
+        "pretzel"
+      ],
+      "status": "baking",
+      "created": "2026-12-12T15:55:15"
+    },
+    {
+      "id": "k-1047",
+      "name": "Марат · проба",
+      "note": "пробная партия мака",
+      "items": [
+        "poppy"
+      ],
+      "status": "ready",
+      "created": "2026-12-10T16:30:15"
+    }
+  ]
+}

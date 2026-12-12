@@ -1,0 +1,60 @@
+{
+  "bakery": "Корочка",
+  "order": "ЗАКАЗ 04",
+  "slots": 4,
+  "baker": {
+    "name": "Марат",
+    "role": "пекарь из булочной «Корочка»",
+    "quote": "«К нам заходят по дороге на пикник и спрашивают, что взять на четырёх друзей. У меня как раз есть коробка с четырьмя ячейками. Хочется, чтобы ребята сами собрали набор и сразу увидели цену»."
+  },
+  "items": [
+    { "key": "poppy", "name": "Булочка с маком", "short": "Мак", "price": 60, "weight": 90, "art": "p-poppy", "hue": "#E5A552", "note": "Сдобная спираль, мак и сахарная помадка", "composition": "мука, молоко, масло, мак, сахар", "allergens": "глютен · молоко · яйцо" },
+    { "key": "cherry", "name": "Слойка с вишней", "short": "Вишня", "price": 80, "weight": 110, "art": "p-cherry", "hue": "#E4322B", "note": "Слоёное тесто на масле и вишня из своего сада", "composition": "мука, масло, вишня, сахар", "allergens": "глютен · молоко" },
+    { "key": "pretzel", "name": "Крендель", "short": "Крендель", "price": 70, "weight": 95, "art": "p-pretzel", "hue": "#C97A2B", "note": "Заварное тесто, крупная соль, кунжут", "composition": "мука, солод, соль, кунжут", "allergens": "глютен · кунжут" }
+  ],
+  "statuses": [
+    { "id": "new", "name": "Новый", "hue": "#4C8DFF" },
+    { "id": "baking", "name": "В работе", "hue": "#E08A2E" },
+    { "id": "ready", "name": "Готов", "hue": "#9BD64A" },
+    { "id": "picked", "name": "Выдан", "hue": "#FF4D9D" }
+  ],
+  "seed": [{ "index": 0, "key": "poppy" }, { "index": 3, "key": "pretzel" }],
+  "themes": [
+    { "id": "morning", "name": "Утро в пекарне" },
+    { "id": "evening", "name": "Вечерняя смена" },
+    { "id": "vitrina", "name": "Светлая витрина" }
+  ],
+  "defaults": { "hop": 46, "tempo": 520, "scale": 100, "crumbs": 8, "light": 135, "glow": 62, "theme": "morning", "xray": false, "guides": true, "sound": true },
+  "marquee": ["свежая выпечка", "4 ячейки", "собирай сам", "цена сразу", "мак 60 ₽", "вишня 80 ₽", "крендель 70 ₽", "на четырёх друзей"],
+  "plan": [
+    { "label": "Эскиз", "minutes": 10, "from": "#FFE24D", "to": "#FFD400", "ink": "#2A1408" },
+    { "label": "Сборка", "minutes": 45, "from": "#FFB300", "to": "#E08A2E", "ink": "#2A1408" },
+    { "label": "Анимация", "minutes": 20, "from": "#E4322B", "to": "#B0231F", "ink": "#FFF1DC" },
+    { "label": "Проверка", "minutes": 15, "from": "#9BD64A", "to": "#5FA828", "ink": "#12240A" }
+  ],
+  "orders": [
+    { "name": "Аня и компания", "note": "на пикник, без кунжута", "items": ["poppy", "poppy", "cherry", "pretzel"], "status": "ready", "offsetMinutes": 35 },
+    { "name": "Тимур", "note": "три кренделя, соль отдельно", "items": ["pretzel", "pretzel", "pretzel"], "status": "baking", "offsetMinutes": 12 },
+    { "name": "Кафе «Ромашка»", "note": "самовывоз к 18:00", "items": ["poppy", "cherry"], "status": "new", "offsetMinutes": 4 },
+    { "name": "Лиза", "note": "день рождения, четыре слойки", "items": ["cherry", "cherry", "cherry", "cherry"], "status": "picked", "offsetMinutes": 1500 },
+    { "name": "Кирилл и Настя", "note": "на двоих и запас", "items": ["poppy", "cherry", "pretzel"], "status": "new", "offsetMinutes": 26 },
+    { "name": "Ольга Петровна", "note": "как всегда", "items": ["poppy", "poppy"], "status": "picked", "offsetMinutes": 4300 },
+    { "name": "Доставка №218", "note": "курьер в 17:40", "items": ["cherry", "pretzel", "cherry", "pretzel"], "status": "baking", "offsetMinutes": 55 },
+    { "name": "Марат · проба", "note": "пробная партия мака", "items": ["poppy"], "status": "ready", "offsetMinutes": 2900 }
+  ],
+  "scenario": {
+    "quote": "«Положи две булочки с маком, слойку и крендель. Итог — 270 ₽. Пятая покупка не помещается. Убери слойку — останется три штуки на 190 ₽ и одна свободная ячейка».",
+    "formulas": [
+      { "parts": [60, 60, 80, 70], "result": "270 ₽", "note": "" },
+      { "parts": [60, 60, 70], "result": "190 ₽", "note": "и 1 свободная ячейка" }
+    ],
+    "steps": [
+      { "title": "Булочка с маком → первая свободная ячейка", "action": "add", "key": "poppy", "label": "60 ₽", "expect": { "count": 1, "total": 60 } },
+      { "title": "Ещё одна булочка с маком", "action": "add", "key": "poppy", "label": "120 ₽", "expect": { "count": 2, "total": 120 } },
+      { "title": "Слойка с вишней", "action": "add", "key": "cherry", "label": "200 ₽", "expect": { "count": 3, "total": 200 } },
+      { "title": "Крендель → коробка полна", "action": "add", "key": "pretzel", "label": "270 ₽", "expect": { "count": 4, "total": 270 } },
+      { "title": "Пятая покупка не помещается", "action": "add", "key": "poppy", "label": "отклонена", "expect": { "rejected": true, "count": 4, "total": 270 } },
+      { "title": "Убираем слойку → три штуки и свободная ячейка", "action": "remove", "index": 2, "label": "190 ₽", "expect": { "count": 3, "total": 190, "free": 1 } }
+    ]
+  }
+}
