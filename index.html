@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Корочка · коробка из булочной</title>
+<meta name="description" content="Открытая коробка на четыре ячейки: касание выпечки кладёт её в первую свободную ячейку, касание занятой — вынимает. Сумма сразу, журнал заказов, живой прогон проверки.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23471E00'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23E5A552'/%3E%3Cpath d='M16 17c0-3 4-4 5-1' stroke='%238A4E17' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Crect x='5' y='4' width='22' height='4' rx='2' fill='%23FFD400'/%3E%3C/svg%3E">
+</head>
+<body data-theme="morning">
+
+<svg class="svg-defs" aria-hidden="true" focusable="false"><defs id="svgDefs">
+  <radialGradient id="gBun" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#FFE2A8"/><stop offset=".48" stop-color="#E5A552"/><stop offset="1" stop-color="#9A5518"/></radialGradient>
+  <linearGradient id="gFlake" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFE0A6"/><stop offset=".5" stop-color="#EDB65E"/><stop offset="1" stop-color="#B8752A"/></linearGradient>
+  <linearGradient id="gFold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEFC6"/><stop offset="1" stop-color="#E0A44E"/></linearGradient>
+  <radialGradient id="gJam" cx=".38" cy=".32" r=".82"><stop offset="0" stop-color="#FF6A4D"/><stop offset=".45" stop-color="#D8202A"/><stop offset="1" stop-color="#69080F"/></radialGradient>
+  <linearGradient id="gPretzel" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#D98C36"/><stop offset=".45" stop-color="#A2551A"/><stop offset="1" stop-color="#63300C"/></linearGradient>
+  <linearGradient id="gWheat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD400"/><stop offset="1" stop-color="#E07A1F"/></linearGradient>
+
+  <symbol id="p-poppy" viewBox="0 0 200 200">
+    <circle cx="100" cy="102" r="72" fill="url(#gBun)"/>
+    <path d="M100 102c0-9 9-13 15-8 10 8 9 24-3 32-16 11-38 3-45-15-9-24 8-49 34-52 32-4 57 20 58 50" fill="none" stroke="#8A4E17" stroke-opacity=".5" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M99 99c0-9 9-13 15-8 10 8 9 24-3 32-16 11-38 3-45-15" fill="none" stroke="#FFE7B8" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="72" cy="70" rx="27" ry="16" fill="#FFF3D2" opacity=".26" transform="rotate(-28 72 70)"/>
+    <path d="M100 30a72 72 0 0 1 62 36" fill="none" stroke="#FFF0C8" stroke-opacity=".4" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#241A16">
+      <ellipse cx="78" cy="56" rx="3" ry="2.1" transform="rotate(20 78 56)"/><ellipse cx="104" cy="48" rx="3" ry="2.1" transform="rotate(-15 104 48)"/>
+      <ellipse cx="128" cy="60" rx="3" ry="2.1" transform="rotate(35 128 60)"/><ellipse cx="146" cy="82" rx="3" ry="2.1" transform="rotate(-25 146 82)"/>
+      <ellipse cx="60" cy="86" rx="3" ry="2.1" transform="rotate(12 60 86)"/><ellipse cx="88" cy="78" rx="3" ry="2.1" transform="rotate(-40 88 78)"/>
+      <ellipse cx="118" cy="88" rx="3" ry="2.1" transform="rotate(28 118 88)"/><ellipse cx="150" cy="112" rx="3" ry="2.1" transform="rotate(-10 150 112)"/>
+      <ellipse cx="66" cy="118" rx="3" ry="2.1" transform="rotate(45 66 118)"/><ellipse cx="94" cy="126" rx="3" ry="2.1" transform="rotate(-30 94 126)"/>
+      <ellipse cx="122" cy="118" rx="3" ry="2.1" transform="rotate(18 122 118)"/><ellipse cx="138" cy="140" rx="3" ry="2.1" transform="rotate(-22 138 140)"/>
+      <ellipse cx="80" cy="148" rx="3" ry="2.1" transform="rotate(30 80 148)"/><ellipse cx="106" cy="156" rx="3" ry="2.1" transform="rotate(-12 106 156)"/>
+      <ellipse cx="52" cy="102" rx="3" ry="2.1" transform="rotate(24 52 102)"/><ellipse cx="160" cy="96" rx="3" ry="2.1" transform="rotate(-34 160 96)"/>
+      <ellipse cx="112" cy="66" rx="3" ry="2.1" transform="rotate(8 112 66)"/><ellipse cx="70" cy="134" rx="3" ry="2.1" transform="rotate(-18 70 134)"/>
+    </g>
+    <path d="M40 128a72 72 0 0 0 116 22" fill="none" stroke="#7A3E0E" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="p-cherry" viewBox="0 0 200 200">
+    <g transform="rotate(-7 100 102)">
+      <rect x="30" y="36" width="140" height="130" rx="20" fill="url(#gFlake)"/>
+      <g fill="none" stroke="#FFF1CB" stroke-opacity=".45" stroke-width="4" stroke-linecap="round">
+        <path d="M38 58q62-14 124 0"/><path d="M38 76q62-12 124 0"/><path d="M38 148q62 12 124 0"/><path d="M38 130q62 10 124 0"/>
+      </g>
+      <g fill="none" stroke="#8A4E17" stroke-opacity=".3" stroke-width="3"><path d="M38 66q62-12 124 0"/><path d="M38 140q62 12 124 0"/></g>
+      <path d="M30 56 L74 36 L74 76 Z" fill="url(#gFold)"/><path d="M170 56 L126 36 L126 76 Z" fill="url(#gFold)"/>
+      <path d="M30 146 L74 166 L74 126 Z" fill="url(#gFold)"/><path d="M170 146 L126 166 L126 126 Z" fill="url(#gFold)"/>
+      <path d="M100 62 L146 101 L100 140 L54 101 Z" fill="url(#gJam)"/>
+      <path d="M100 62 L146 101 L100 140 L54 101 Z" fill="none" stroke="#5E0710" stroke-opacity=".5" stroke-width="3"/>
+      <circle cx="89" cy="96" r="13" fill="#9C0F16"/><circle cx="112" cy="110" r="11" fill="#B8161D"/>
+      <circle cx="85" cy="92" r="4" fill="#FF8A72" opacity=".7"/><circle cx="109" cy="106" r="3" fill="#FF8A72" opacity=".6"/>
+      <path d="M92 84q10-14 24-10" fill="none" stroke="#4E7A1E" stroke-width="3.4" stroke-linecap="round"/>
+      <ellipse cx="84" cy="80" rx="17" ry="8" fill="#FFD9C6" opacity=".28" transform="rotate(-30 84 80)"/>
+      <g fill="#FFF8EC" opacity=".85"><circle cx="52" cy="50" r="2.4"/><circle cx="150" cy="54" r="2.2"/><circle cx="46" cy="120" r="2.2"/><circle cx="156" cy="128" r="2.4"/><circle cx="100" cy="44" r="2"/><circle cx="70" cy="160" r="2.2"/><circle cx="132" cy="162" r="2"/></g>
+    </g>
+  </symbol>
+
+  <symbol id="p-pretzel" viewBox="0 0 200 200">
+    <g fill="none" stroke-linecap="round">
+      <g transform="translate(0 6)" opacity=".45" stroke="#4A2408" stroke-width="27"><path d="M100 168C48 168 24 132 24 98 24 57 57 30 100 30s76 27 76 68c0 34-24 70-76 70"/></g>
+      <path d="M100 168C48 168 24 132 24 98 24 57 57 30 100 30s76 27 76 68c0 34-24 70-76 70" stroke="url(#gPretzel)" stroke-width="26"/>
+      <path d="M62 44C78 92 122 118 150 148" stroke="url(#gPretzel)" stroke-width="24"/>
+      <path d="M138 44C122 92 78 118 50 148" stroke="url(#gPretzel)" stroke-width="24"/>
+      <path d="M100 38C62 38 34 62 34 96" stroke="#F5C079" stroke-opacity=".38" stroke-width="7"/>
+      <path d="M70 52C84 92 118 116 142 142" stroke="#F5C079" stroke-opacity=".22" stroke-width="5"/>
+      <path d="M40 122c14 26 40 38 60 38" stroke="#4A2408" stroke-opacity=".3" stroke-width="6"/>
+    </g>
+    <g fill="#FFF8EC">
+      <rect x="60" y="42" width="6" height="4" rx="1.4" transform="rotate(24 63 44)"/><rect x="96" y="30" width="6" height="4" rx="1.4" transform="rotate(-14 99 32)"/>
+      <rect x="136" y="48" width="6" height="4" rx="1.4" transform="rotate(38 139 50)"/><rect x="28" y="92" width="6" height="4" rx="1.4" transform="rotate(-30 31 94)"/>
+      <rect x="166" y="96" width="6" height="4" rx="1.4" transform="rotate(18 169 98)"/><rect x="76" y="152" width="6" height="4" rx="1.4" transform="rotate(-22 79 154)"/>
+      <rect x="120" y="156" width="6" height="4" rx="1.4" transform="rotate(30 123 158)"/><rect x="104" y="106" width="6" height="4" rx="1.4" transform="rotate(-8 107 108)"/>
+    </g>
+  </symbol>
+
+  <symbol id="mark" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="13" fill="#471E00" stroke="#FFD400" stroke-width="2"/>
+    <circle cx="24" cy="27" r="12" fill="url(#gBun)"/>
+    <path d="M24 27c0-4 5-5 6-1" fill="none" stroke="#8A4E17" stroke-width="2.4" stroke-linecap="round"/>
+    <g fill="#241A16"><circle cx="19" cy="22" r="1.5"/><circle cx="29" cy="24" r="1.5"/><circle cx="22" cy="33" r="1.5"/><circle cx="31" cy="31" r="1.5"/></g>
+    <rect x="8" y="8" width="32" height="6" rx="3" fill="url(#gWheat)"/>
+  </symbol>
+
+  <symbol id="baker" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="22" fill="#6B3410"/>
+    <path d="M12 18c0-7 5-11 12-11s12 4 12 11c3 1 4 4 2 6H10c-2-2-1-5 2-6z" fill="#FFF4E2"/>
+    <circle cx="24" cy="30" r="9" fill="#E5A552"/>
+    <circle cx="20.5" cy="29" r="1.6" fill="#2A1408"/><circle cx="27.5" cy="29" r="1.6" fill="#2A1408"/>
+    <path d="M20 34q4 3 8 0" fill="none" stroke="#2A1408" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+</defs></svg>
+
+<div class="ambient" aria-hidden="true">
+  <div class="mesh"></div><div class="rays"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="motes" id="motes"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#studio" aria-label="Корочка, наверх">
+    <svg><use href="#mark"/></svg>
+    <span class="brand-txt"><b>КОРОЧКА</b><span>пекарня Марата</span></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Разделы">
+    <a href="#studio" class="is-active">Мастерская</a>
+    <a href="#vitrina">Витрина</a>
+    <a href="#journal">Журнал</a>
+    <a href="#dno">Дно</a>
+    <a href="#check">Проверка</a>
+  </nav>
+  <div class="top-actions">
+    <span class="api-pill" id="apiPill" title="Источник данных">подключение…</span>
+    <button class="btn sound-btn" id="soundBtn" aria-pressed="true" title="Один переключатель выключает все звуки">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/>
+        <g class="wave"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a9 9 0 0 1 0 12"/></g>
+      </svg><span id="soundLabel">Звук вкл</span>
+    </button>
+    <button class="btn btn--primary" id="saveOrderBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 4v5h6M8 14h8"/></svg>
+      Сохранить заказ
+    </button>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <a href="#studio">Мастерская</a><a href="#vitrina">Витрина</a><a href="#journal">Журнал</a><a href="#dno">Дно</a><a href="#check">Проверка</a>
+  <button class="btn btn--primary" id="saveOrderBtnM">Сохранить заказ</button>
+</div>
+
+<main>
+<section class="hero wrap" id="studio">
+  <div class="band">
+    <div class="band-main">
+      <span class="eyebrow">Веб-практикум · заказ 04 · одна страница</span>
+      <h1>коробка<em>из булочной</em></h1>
+      <p class="lede">Касание выпечки на витрине кладёт её в первую свободную ячейку. Касание занятой ячейки — вынимает. Сумма пересчитывается сразу, а собранный набор уходит в журнал заказов.</p>
+      <ul class="facts" id="facts"></ul>
+    </div>
+    <figure class="ticket">
+      <div class="who"><svg><use href="#baker"/></svg><span><b id="bakerName">Марат</b><span id="bakerRole">пекарь</span></span></div>
+      <p id="bakerQuote"></p>
+    </figure>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+  <noscript><p class="noscript">Для работы коробки нужен включённый JavaScript.</p></noscript>
+</section>
+
+<section class="studio wrap">
+  <aside class="col-left">
+    <div class="panel" style="--sec:var(--cherry)">
+      <div class="panel-h"><span class="dot"></span><h2>Сегодня на витрине</h2><span class="tag">касание = в коробку</span></div>
+      <div class="vit" id="showcase"></div>
+      <div class="vit-hint"><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span>
+        <span>— добавить с клавиатуры. Картинку можно перетащить в нужную ячейку.</span></div>
+    </div>
+  </aside>
+
+  <div class="col-box">
+    <div class="box-top">
+      <div class="pips" id="pips" aria-hidden="true"></div>
+      <div class="box-count">в коробке <b id="boxCount">0</b> / 4</div>
+      <div class="box-count box-count--right" id="freeLabel">свободно 4</div>
+    </div>
+    <div class="stage">
+      <div class="lid"><span class="seal">КОРОЧКА</span><span class="stamp">НАБОР ГОТОВ</span></div>
+      <div class="box" id="box">
+        <div class="box-inner">
+          <div class="bottom-art" id="bottomArt"></div>
+          <div class="cells" id="cells"></div>
+          <div class="wall wall-v"></div><div class="wall wall-h"></div>
+          <div class="sheen"></div>
+        </div>
+        <div class="ribbon" id="ribbon">Набор на четверых готов</div>
+      </div>
+    </div>
+    <div class="status" id="status" data-tone="info" role="status" aria-live="polite">
+      <span class="ic" id="statusIc">i</span><span id="statusText">Коснитесь выпечки на витрине.</span>
+      <button class="btn btn--sm act" id="statusAct" hidden>Вынуть последнюю</button>
+    </div>
+  </div>
+
+  <aside class="col-right">
+    <div class="receipt">
+      <h3>КОРОЧКА · ЧЕК</h3>
+      <div class="sub">набор на четырёх друзей</div>
+      <div class="perf"></div>
+      <div class="rlines" id="receiptLines"></div>
+      <div class="comp" id="comp" aria-hidden="true"></div>
+      <div class="perf"></div>
+      <div class="total"><span class="lb">Итого</span><span class="vv" id="totalValue" aria-live="polite">0 ₽</span></div>
+      <div class="per" id="perPerson">по 0 ₽ с человека</div>
+      <div class="rmeta"><span id="itemCount">0 штук</span><span id="receiptDate"></span></div>
+      <div class="racts">
+        <button class="btn btn--sm" id="undoBtn">↺ Отменить</button>
+        <button class="btn btn--sm btn--danger" id="clearBtn">Очистить</button>
+        <button class="btn btn--sm" id="randomBtn">🎲 Собрать</button>
+        <button class="btn btn--sm" id="copyBtn">⧉ Текст</button>
+        <button class="btn btn--sm btn--wide" id="exportBtn2">↓ Скачать SVG-чек</button>
+        <button class="btn btn--sm btn--wide btn--dark" id="saveOrderBtn2">Сохранить в журнал</button>
+      </div>
+    </div>
+
+    <div class="panel" style="--sec:var(--pistachio)">
+      <div class="panel-h"><span class="dot"></span><h3>Мастерская</h3><button class="reset-link" id="resetSettings">сбросить</button></div>
+      <div class="ctl-body">
+        <div class="ctl"><label class="ctl-l" for="hopRange">Высота подскока <output id="hopOut">46</output></label>
+          <input class="range" type="range" id="hopRange" min="0" max="100" value="46"></div>
+        <div class="ctl"><label class="ctl-l" for="tempoRange">Темп анимации <output id="tempoOut">520 мс</output></label>
+          <input class="range" type="range" id="tempoRange" min="180" max="1200" step="20" value="520"></div>
+        <div class="ctl"><label class="ctl-l" for="scaleRange">Размер выпечки <output id="scaleOut">100%</output></label>
+          <input class="range" type="range" id="scaleRange" min="60" max="120" value="100"></div>
+        <div class="ctl"><label class="ctl-l" for="crumbRange">Крошки при посадке <output id="crumbOut">8</output></label>
+          <input class="range" type="range" id="crumbRange" min="0" max="16" value="8"></div>
+        <div class="ctl"><label class="ctl-l" for="lightRange">Направление света <output id="lightOut">135°</output></label>
+          <input class="range" type="range" id="lightRange" min="0" max="360" value="135"></div>
+        <div class="ctl"><label class="ctl-l" for="glowRange">Тепло пекарни <output id="glowOut">62%</output></label>
+          <input class="range" type="range" id="glowRange" min="0" max="100" value="62"></div>
+        <div class="ctl"><label class="ctl-l" for="themeSelect">Тема витрины</label><select class="sel" id="themeSelect"></select></div>
+        <button class="sw" id="xraySwitch" role="switch" aria-checked="false"><span class="track"></span>Показать дно коробки<span class="hint">рентген</span></button>
+        <button class="sw" id="guidesSwitch" role="switch" aria-checked="true"><span class="track"></span>Подсказки в ячейках<span class="hint">направляющие</span></button>
+        <div class="ctl-acts"><button class="btn btn--sm" id="randomBtn2">🎲 Случайно</button><button class="btn btn--sm" id="artXray2">◐ Рентген</button></div>
+        <p class="ctl-note">Ползунки действуют сразу на саму коробку: подскок, темп, размер, крошки, свет и тепло.</p>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<section class="sec wrap reveal" id="vitrina" style="--sec:var(--cherry)">
+  <div class="sec-head">
+    <div><span class="num">01 · витрина</span><h2>Три вида, одна ячейка на штуку</h2>
+      <p>Один и тот же вид можно брать несколько раз — была бы свободная ячейка. Любая штука занимает ровно одно место.</p></div>
+  </div>
+  <div class="rule"></div>
+  <div class="cards3" id="bigCards"></div>
+</section>
+
+<section class="sec wrap reveal" id="journal" style="--sec:var(--blueberry)">
+  <div class="sec-head">
+    <div><span class="num">02 · журнал заказов</span><h2>Кто что собрал сегодня</h2>
+      <p>Заказы живут на сервере <code>app.py</code>. Поиск, фильтры, сортировка, перетаскивание очереди, массовые действия и возврат удалённого работают по-настоящему.</p></div>
+    <div class="side"><button class="btn btn--primary" id="newOrderBtn">+ Новый заказ</button></div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="stats" id="stats">
+    <div class="stat"><span class="s-l">Выручка журнала</span><b class="s-v" id="statRevenue">0 ₽</b><span class="s-h" id="statOrders">0 заказов</span></div>
+    <div class="stat"><span class="s-l">Средний набор</span><b class="s-v" id="statAvg">0 ₽</b><span class="s-h">на одну коробку</span></div>
+    <div class="stat"><span class="s-l">Чаще всего берут</span><b class="s-v s-v--sm" id="statTop">—</b><span class="s-h" id="statTopCount">—</span></div>
+    <div class="stat stat--wide"><span class="s-l">Выручка за 7 дней</span><div class="spark" id="chartSpark"></div></div>
+  </div>
+
+  <div class="jbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg>
+      <input type="search" id="orderSearch" placeholder="Поиск по имени, заметке, выпечке…" aria-label="Поиск заказов">
+    </label>
+    <div class="chips" id="statusChips"></div>
+    <select class="sel sel--sm" id="itemFilter" aria-label="Фильтр по выпечке"></select>
+    <select class="sel sel--sm" id="sortSelect" aria-label="Сортировка">
+      <option value="manual">Очередь пекарни</option>
+      <option value="new">Сначала новые</option>
+      <option value="old">Сначала старые</option>
+      <option value="sum-desc">Сумма ↓</option>
+      <option value="sum-asc">Сумма ↑</option>
+      <option value="name">По имени</option>
+    </select>
+  </div>
+
+  <div class="views">
+    <span class="v-l">Виды:</span>
+    <div class="v-list" id="viewsRow"></div>
+    <button class="btn btn--sm" id="saveViewBtn">+ Сохранить вид</button>
+    <span class="v-form" id="viewNameWrap" hidden>
+      <input id="viewNameInput" maxlength="24" placeholder="Название вида" aria-label="Название вида">
+      <button class="btn btn--sm btn--primary" id="viewNameOk">Ок</button>
+      <button class="btn btn--sm" id="viewNameCancel">Отмена</button>
+    </span>
+  </div>
+
+  <div class="bulkbar" id="bulkBar" hidden>
+    <b id="bulkCount">0 выбрано</b>
+    <button class="btn btn--sm" id="bulkReady">Отметить «Готов»</button>
+    <button class="btn btn--sm" id="bulkPicked">Отметить «Выдан»</button>
+    <button class="btn btn--sm btn--danger" id="bulkDelete">Удалить</button>
+    <button class="btn btn--sm" id="bulkClear">Снять выделение</button>
+  </div>
+
+  <div class="jtable">
+    <div class="jhead">
+      <label class="ocheck"><input type="checkbox" id="selectAll" aria-label="Выбрать все"><span></span></label>
+      <span>Заказ</span><span class="jh-items">Состав</span><span class="jh-sum">Сумма</span><span>Статус</span><span class="jh-time">Время</span><span class="jh-act">Действия</span>
+    </div>
+    <ul class="olist" id="ordersList"></ul>
+    <div class="oempty" id="ordersEmpty" hidden>
+      <b>Ничего не найдено</b>
+      <span>Смените фильтр или соберите новую коробку в мастерской.</span>
+      <button class="btn btn--sm" id="resetFilters">Сбросить фильтры</button>
+    </div>
+  </div>
+  <p class="sync-note" id="syncNote"></p>
+
+  <div class="charts">
+    <div class="chart-card">
+      <h3>Что берут чаще</h3>
+      <div id="chartBars"></div>
+    </div>
+    <div class="chart-card">
+      <h3>Статусы очереди</h3>
+      <div id="chartStatus"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap reveal" id="dno" style="--sec:var(--pistachio)">
+  <div class="sec-head">
+    <div><span class="num">03 · своя идея</span><h2>Рисунок на дне коробки</h2>
+      <p>На дно напечатан венок из колосьев и четыре клейма пекарни. Выпечка закрывает их собой — вынимаете булочку, и печать снова показывается целиком.</p></div>
+    <div class="side"><button class="btn" id="artToggle">Показать выпечку сверху</button></div>
+  </div>
+  <div class="rule"></div>
+  <div class="art-grid">
+    <div class="art-frame" id="artFrame"><div id="artBig"></div><div class="art-over" id="artOver" aria-hidden="true"></div></div>
+    <div class="art-copy">
+      <h3>Что напечатано на пергаменте</h3>
+      <p>Рисунок живёт под всеми четырьмя ячейками одним листом: венок проходит через каждую из них, поэтому даже одна булочка уже прячет часть узора.</p>
+      <ul class="art-list">
+        <li><span class="b">1</span><span><b>Венок из двенадцати колосьев</b> — идёт по кругу через все четыре ячейки.</span></li>
+        <li><span class="b">2</span><span><b>Четыре клейма</b>: «МЕСИМ», «ПЕЧЁМ», «ОСТУЖАЕМ», «ДЕЛИМСЯ».</span></li>
+        <li><span class="b">3</span><span><b>Надпись по кругу</b>: «Корочка · пекарня Марата · свежая выпечка каждое утро».</span></li>
+        <li><span class="b">4</span><span><b>Мак и мука</b> — 44 точки по листу, видны даже из-под выпечки.</span></li>
+      </ul>
+      <div class="art-acts"><button class="btn" id="artDownload">↓ Скачать рисунок SVG</button><button class="btn" id="artXray">Рентген в коробке</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap reveal" id="check" style="--sec:var(--raspberry)">
+  <div class="sec-head">
+    <div><span class="num">04 · проверка перед показом</span><h2>Сценарий из задания, живой прогон</h2>
+      <p>Шаги читаются из <code>data.json</code> и выполняются на настоящей коробке: те же действия, те же суммы.</p></div>
+  </div>
+  <div class="rule"></div>
+  <div class="check-grid">
+    <div class="scen">
+      <p id="scenQuote"></p>
+      <div id="formulas"></div>
+      <div class="perf perf--soft"></div>
+      <p class="scen-note">Перед прогоном коробка очищается. Прежний набор возвращается кнопкой «Отменить».</p>
+    </div>
+    <div class="runner">
+      <div class="runner-h"><h3>Живой прогон</h3>
+        <button class="btn btn--primary btn--sm runner-start" id="checkRun">▶ Прогнать проверку</button>
+        <button class="btn btn--sm" id="checkStop" hidden>■ Остановить</button></div>
+      <ul class="log" id="checkLog"><li class="log-empty">Нажмите «Прогнать проверку» — шесть шагов пройдут на живой коробке.</li></ul>
+      <div class="check-sum" id="checkSum" hidden></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot wrap">
+  <div class="plan" id="plan" aria-label="План работы"></div>
+  <div class="foot-row">
+    <span id="footNote"></span>
+    <div class="chips"><span class="chip">index.html</span><span class="chip">style.css</span><span class="chip">data.json</span><span class="chip">app.py</span><span class="chip">SVG</span><span class="chip">Web Audio</span></div>
+  </div>
+</footer>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-modal="true" role="dialog" aria-labelledby="drawerTitle">
+  <div class="drawer-h">
+    <div><span class="eyebrow" id="drawerKicker">Заказ</span><h3 id="drawerTitle">Новый набор</h3></div>
+    <button class="btn btn--sm" id="dClose" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="drawer-b">
+    <label class="field"><span>Имя или компания</span><input id="dName" maxlength="60" placeholder="Например: Аня и компания"></label>
+    <label class="field"><span>Заметка пекарю</span><textarea id="dNote" rows="2" maxlength="200" placeholder="Без кунжута, самовывоз к 18:00…"></textarea></label>
+    <label class="field"><span>Статус</span><select class="sel" id="dStatus"></select></label>
+    <div class="field"><span>Четыре ячейки</span><div class="slots" id="dSlots"></div></div>
+    <div class="dtotal"><span>Итого</span><b id="dTotal">0 ₽</b></div>
+    <p class="dmeta" id="dMeta"></p>
+  </div>
+  <div class="drawer-f">
+    <button class="btn btn--primary" id="dSave">Сохранить</button>
+    <button class="btn" id="dDuplicate">Дублировать</button>
+    <button class="btn" id="dExport">↓ SVG</button>
+    <button class="btn btn--danger" id="dDelete">Удалить</button>
+  </div>
+</aside>
+
+<div class="mbar">
+  <div><div class="t" id="mTotal">0 ₽</div><div class="s" id="mFree">свободно 4</div></div>
+  <div class="sp"><button class="btn btn--sm" id="mUndo" aria-label="Отменить">↺</button><button class="btn btn--sm btn--primary" id="mSave">Сохранить</button></div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LS = 'korochka.v3';
+
+  const FALLBACK = {
+    bakery: 'Корочка', order: 'ЗАКАЗ 04', slots: 4,
+    baker: { name: 'Марат', role: 'пекарь из булочной «Корочка»', quote: '«К нам заходят по дороге на пикник и спрашивают, что взять на четырёх друзей. У меня как раз есть коробка с четырьмя ячейками. Хочется, чтобы ребята сами собрали набор и сразу увидели цену».' },
+    items: [
+      { key: 'poppy', name: 'Булочка с маком', short: 'Мак', price: 60, weight: 90, art: 'p-poppy', hue: '#E5A552', note: 'Сдобная спираль, мак и сахарная помадка', composition: 'мука, молоко, масло, мак, сахар', allergens: 'глютен · молоко · яйцо' },
+      { key: 'cherry', name: 'Слойка с вишней', short: 'Вишня', price: 80, weight: 110, art: 'p-cherry', hue: '#E4322B', note: 'Слоёное тесто на масле и вишня из своего сада', composition: 'мука, масло, вишня, сахар', allergens: 'глютен · молоко' },
+      { key: 'pretzel', name: 'Крендель', short: 'Крендель', price: 70, weight: 95, art: 'p-pretzel', hue: '#C97A2B', note: 'Заварное тесто, крупная соль, кунжут', composition: 'мука, солод, соль, кунжут', allergens: 'глютен · кунжут' }
+    ],
+    statuses: [
+      { id: 'new', name: 'Новый', hue: '#4C8DFF' }, { id: 'baking', name: 'В работе', hue: '#E08A2E' },
+      { id: 'ready', name: 'Готов', hue: '#9BD64A' }, { id: 'picked', name: 'Выдан', hue: '#FF4D9D' }
+    ],
+    seed: [{ index: 0, key: 'poppy' }, { index: 3, key: 'pretzel' }],
+    themes: [{ id: 'morning', name: 'Утро в пекарне' }, { id: 'evening', name: 'Вечерняя смена' }, { id: 'vitrina', name: 'Светлая витрина' }],
+    defaults: { hop: 46, tempo: 520, scale: 100, crumbs: 8, light: 135, glow: 62, theme: 'morning', xray: false, guides: true, sound: true },
+    marquee: ['свежая выпечка', '4 ячейки', 'собирай сам', 'цена сразу', 'мак 60 ₽', 'вишня 80 ₽', 'крендель 70 ₽', 'на четырёх друзей'],
+    plan: [
+      { label: 'Эскиз', minutes: 10, from: '#FFE24D', to: '#FFD400', ink: '#2A1408' },
+      { label: 'Сборка', minutes: 45, from: '#FFB300', to: '#E08A2E', ink: '#2A1408' },
+      { label: 'Анимация', minutes: 20, from: '#E4322B', to: '#B0231F', ink: '#FFF1DC' },
+      { label: 'Проверка', minutes: 15, from: '#9BD64A', to: '#5FA828', ink: '#12240A' }
+    ],
+    orders: [
+      { name: 'Аня и компания', note: 'на пикник, без кунжута', items: ['poppy', 'poppy', 'cherry', 'pretzel'], status: 'ready', offsetMinutes: 35 },
+      { name: 'Тимур', note: 'три кренделя, соль отдельно', items: ['pretzel', 'pretzel', 'pretzel'], status: 'baking', offsetMinutes: 12 },
+      { name: 'Кафе «Ромашка»', note: 'самовывоз к 18:00', items: ['poppy', 'cherry'], status: 'new', offsetMinutes: 4 },
+      { name: 'Лиза', note: 'день рождения, четыре слойки', items: ['cherry', 'cherry', 'cherry', 'cherry'], status: 'picked', offsetMinutes: 1500 },
+      { name: 'Кирилл и Настя', note: 'на двоих и запас', items: ['poppy', 'cherry', 'pretzel'], status: 'new', offsetMinutes: 26 },
+      { name: 'Ольга Петровна', note: 'как всегда', items: ['poppy', 'poppy'], status: 'picked', offsetMinutes: 4300 },
+      { name: 'Доставка №218', note: 'курьер в 17:40', items: ['cherry', 'pretzel', 'cherry', 'pretzel'], status: 'baking', offsetMinutes: 55 },
+      { name: 'Марат · проба', note: 'пробная партия мака', items: ['poppy'], status: 'ready', offsetMinutes: 2900 }
+    ],
+    scenario: {
+      quote: '«Положи две булочки с маком, слойку и крендель. Итог — 270 ₽. Пятая покупка не помещается. Убери слойку — останется три штуки на 190 ₽ и одна свободная ячейка».',
+      formulas: [{ parts: [60, 60, 80, 70], result: '270 ₽', note: '' }, { parts: [60, 60, 70], result: '190 ₽', note: 'и 1 свободная ячейка' }],
+      steps: [
+        { title: 'Булочка с маком → первая свободная ячейка', action: 'add', key: 'poppy', label: '60 ₽', expect: { count: 1, total: 60 } },
+        { title: 'Ещё одна булочка с маком', action: 'add', key: 'poppy', label: '120 ₽', expect: { count: 2, total: 120 } },
+        { title: 'Слойка с вишней', action: 'add', key: 'cherry', label: '200 ₽', expect: { count: 3, total: 200 } },
+        { title: 'Крендель → коробка полна', action: 'add', key: 'pretzel', label: '270 ₽', expect: { count: 4, total: 270 } },
+        { title: 'Пятая покупка не помещается', action: 'add', key: 'poppy', label: 'отклонена', expect: { rejected: true, count: 4, total: 270 } },
+        { title: 'Убираем слойку → три штуки и свободная ячейка', action: 'remove', index: 2, label: '190 ₽', expect: { count: 3, total: 190, free: 1 } }
+      ]
+    }
+  };
+
+  let D = FALLBACK, ITEMS = [], BY = {}, ST = {}, SLOTS = 4, DEF = {};
+  const state = {
+    cells: [], history: [], set: {}, uid: 0, testing: false, fullWarn: 0,
+    orders: [], views: [], sel: new Set(), mode: 'local',
+    filters: { q: '', status: 'all', item: 'all', sort: 'manual' },
+    drawer: { id: null, items: [null, null, null, null] }
+  };
+
+  /* ---------- утилиты ---------- */
+  const rub = n => new Intl.NumberFormat('ru-RU').format(Math.round(n)) + '\u00A0₽';
+  const plural = (n, a, b, c) => { const m = n % 100, k = n % 10; return m > 10 && m < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c; };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const count = () => state.cells.filter(Boolean).length;
+  const total = () => state.cells.reduce((s, c) => s + (c ? BY[c.key].price : 0), 0);
+  const free = () => SLOTS - count();
+  const firstFree = () => state.cells.findIndex(c => !c);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const itemsTotal = arr => arr.reduce((s, k) => s + (k && BY[k] ? BY[k].price : 0), 0);
+  const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const timeAgo = iso => {
+    const d = new Date(iso), diff = (Date.now() - d.getTime()) / 60000;
+    if (diff < 1) return 'только что';
+    if (diff < 60) return Math.round(diff) + ' мин';
+    if (diff < 1440) return Math.round(diff / 60) + ' ч';
+    return Math.round(diff / 1440) + ' дн';
+  };
+  const hhmm = iso => new Date(iso).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+  /* ---------- звук ---------- */
+  const Sound = {
+    ctx: null, master: null, noise: null,
+    init() {
+      if (this.ctx) return;
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      try {
+        this.ctx = new AC(); this.master = this.ctx.createGain();
+        this.master.gain.value = state.set.sound ? .22 : 0;
+        const comp = this.ctx.createDynamicsCompressor();
+        this.master.connect(comp); comp.connect(this.ctx.destination);
+        const len = Math.floor(this.ctx.sampleRate * .5), buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        this.noise = buf;
+      } catch (e) { this.ctx = null; }
+    },
+    resume() { this.init(); if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
+    mute(on) { this.init(); if (this.master) this.master.gain.setTargetAtTime(on ? .22 : 0, this.ctx.currentTime, .02); },
+    tone(f, t0, dur, type, vol) {
+      if (!this.ctx) return;
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+      g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(vol || .5, t0 + .012);
+      g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+      o.connect(g); g.connect(this.master); o.start(t0); o.stop(t0 + dur + .03);
+    },
+    burst(t0, dur, freq, vol) {
+      if (!this.ctx || !this.noise) return;
+      const s = this.ctx.createBufferSource(); s.buffer = this.noise;
+      const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(freq, t0); f.Q.value = 1.1;
+      const g = this.ctx.createGain(); g.gain.setValueAtTime(vol || .3, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+      s.connect(f); f.connect(g); g.connect(this.master); s.start(t0); s.stop(t0 + dur + .02);
+    },
+    pop(delay) {
+      if (!state.set.sound) return; this.resume(); if (!this.ctx) return;
+      const t = this.ctx.currentTime + (delay || 0), o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(190, t + .16);
+      g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.5, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + .22);
+      o.connect(g); g.connect(this.master); o.start(t); o.stop(t + .25); this.burst(t, .13, 1500, .16);
+    },
+    lift() { if (!state.set.sound) return; this.resume(); if (!this.ctx) return; const t = this.ctx.currentTime; this.burst(t, .22, 900, .22); this.tone(300, t, .18, 'sine', .22); this.tone(180, t + .05, .2, 'sine', .16); },
+    full() { if (!state.set.sound) return; this.resume(); if (!this.ctx) return; const t = this.ctx.currentTime; this.tone(120, t, .16, 'square', .16); this.tone(96, t + .13, .2, 'square', .14); },
+    chord() { if (!state.set.sound) return; this.resume(); if (!this.ctx) return; const t = this.ctx.currentTime; [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, t + i * .09, .5, 'triangle', .3)); },
+    save() { if (!state.set.sound) return; this.resume(); if (!this.ctx) return; const t = this.ctx.currentTime; this.tone(660, t, .18, 'sine', .26); this.tone(990, t + .1, .3, 'sine', .22); },
+    tick() { if (!state.set.sound) return; this.resume(); if (!this.ctx) return; this.tone(880, this.ctx.currentTime, .05, 'sine', .12); }
+  };
+
+  /* ---------- рисунок дна ---------- */
+  function ear(c) {
+    return `<g stroke="${c}" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M0 38V6"/>
+<path d="M0 8c-10-1-14-7-13-13 7 0 13 5 13 11"/><path d="M0 8c10-1 14-7 13-13-7 0-13 5-13 11"/>
+<path d="M0 19c-10-1-14-7-13-13 7 0 13 5 13 11"/><path d="M0 19c10-1 14-7 13-13-7 0-13 5-13 11"/>
+<path d="M0 30c-10-1-14-7-13-13 7 0 13 5 13 11"/><path d="M0 30c10-1 14-7 13-13-7 0-13 5-13 11"/>
+<path d="M0 4c-4-6-2-12 0-15 2 3 4 9 0 15"/></g>`;
+  }
+  function motifs(c) {
+    const cap = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="3.5" fill="${c}">${t}</text>`;
+    return `<g transform="translate(150 142)" stroke="${c}" fill="none" stroke-width="2.6" stroke-linecap="round">
+<rect x="-42" y="-13" width="84" height="26" rx="13"/><path d="M-42 0h-16M42 0h16"/><circle cx="-64" cy="0" r="5"/><circle cx="64" cy="0" r="5"/><path d="M-24 -4h48M-24 5h34"/></g>${cap(150, 196, 'МЕСИМ')}
+<g transform="translate(450 142)" stroke="${c}" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M-40 26V-4a40 34 0 0 1 80 0v30z"/><path d="M-22 26V6a22 18 0 0 1 44 0v20"/><path d="M0 20c-7-6-4-13 0-17 4 4 7 11 0 17"/><path d="M-48 26h96"/></g>${cap(450, 196, 'ПЕЧЁМ')}
+<g transform="translate(150 442)" stroke="${c}" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M-32 24a32 26 0 0 1 64 0z"/><path d="M-40 24h80"/><path d="M-14 -8c-6-8 6-12 0-22"/><path d="M0 -10c-6-9 6-13 0-24"/><path d="M14 -8c-6-8 6-12 0-22"/></g>${cap(150, 496, 'ОСТУЖАЕМ')}
+<g transform="translate(450 442)" stroke="${c}" fill="none" stroke-width="2.6" stroke-linecap="round"><circle cx="-33" cy="6" r="15"/><circle cx="-11" cy="6" r="15"/><circle cx="11" cy="6" r="15"/><circle cx="33" cy="6" r="15"/><path d="M-33 2v-4M-11 2v-4M11 2v-4M33 2v-4"/></g>${cap(450, 496, 'ДЕЛИМСЯ')}`;
+  }
+  function bottomArt(p, ink, opts) {
+    opts = opts || {};
+    const c = ink || 'currentColor', size = opts.size ? ' width="600" height="600"' : '';
+    const bg = opts.bg ? `<rect width="600" height="600" fill="${opts.bg}"/>` : '';
+    let ears = '', seeds = '', s = 7;
+    for (let a = 0; a < 360; a += 30) ears += `<g transform="rotate(${a} 300 300) translate(300 104) rotate(74)">${ear(c)}</g>`;
+    for (let i = 0; i < 44; i++) {
+      s = (s * 1103515245 + 12345) % 2147483648; const x = 40 + (s % 520);
+      s = (s * 1103515245 + 12345) % 2147483648; const y = 40 + (s % 520);
+      seeds += `<circle cx="${x}" cy="${y}" r="${(i % 3) ? 1.7 : 2.6}" fill="${c}" opacity=".5"/>`;
+    }
+    return `<svg${size} viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Печатный рисунок на дне коробки">${bg}
+<defs><path id="${p}ring" d="M300 300 m-252 0 a252 252 0 1 1 504 0 a252 252 0 1 1 -504 0"/></defs>
+<g opacity=".92"><rect x="20" y="20" width="560" height="560" rx="14" fill="none" stroke="${c}" stroke-width="2.4" stroke-dasharray="10 9" opacity=".7"/>
+<rect x="34" y="34" width="532" height="532" rx="9" fill="none" stroke="${c}" stroke-width="1.2" opacity=".45"/>
+<circle cx="300" cy="300" r="196" fill="none" stroke="${c}" stroke-width="1.4" stroke-dasharray="5 9" opacity=".6"/>${ears}${motifs(c)}${seeds}
+<text font-family="monospace" font-size="15" letter-spacing="2" fill="${c}" opacity=".85"><textPath href="#${p}ring" startOffset="0" textLength="1560" lengthAdjust="spacing">КОРОЧКА · ПЕКАРНЯ МАРАТА · СВЕЖАЯ ВЫПЕЧКА КАЖДОЕ УТРО · КОРОЧКА · ПЕКАРНЯ МАРАТА · СВЕЖАЯ ВЫПЕЧКА КАЖДОЕ УТРО · </textPath></text>
+<g stroke="${c}" fill="none" stroke-width="2" opacity=".6"><path d="M46 46h44M46 46v44"/><path d="M554 46h-44M554 46v44"/><path d="M46 554h44M46 554v-44"/><path d="M554 554h-44M554 554v-44"/></g></g></svg>`;
+  }
+  const artSVG = key => `<svg viewBox="0 0 200 200" aria-hidden="true"><use href="#${BY[key].art}"/></svg>`;
+
+  /* ---------- API / локальный режим ---------- */
+  async function api(path, method, body) {
+    const res = await fetch(path, {
+      method: method || 'GET', cache: 'no-store',
+      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(j.error || ('HTTP ' + res.status));
+    return j;
+  }
+  function localOrdersSave() { try { localStorage.setItem(LS + '.orders', JSON.stringify(state.orders)); } catch (e) {} }
+  function seedOrders() {
+    return (D.orders || []).map((o, i) => ({
+      id: 'k-' + (1040 + i), name: o.name, note: o.note || '',
+      items: o.items.slice(0, SLOTS), status: o.status || 'new',
+      created: new Date(Date.now() - (o.offsetMinutes || 0) * 60000).toISOString(),
+      total: itemsTotal(o.items)
+    }));
+  }
+
+  /* ---------- сохранение настроек ---------- */
+  function save() {
+    try { localStorage.setItem(LS, JSON.stringify({ cells: state.cells, set: state.set, views: state.views, filters: state.filters })); } catch (e) {}
+  }
+  function loadLocal() {
+    try {
+      const raw = localStorage.getItem(LS); if (!raw) return false;
+      const d = JSON.parse(raw);
+      if (Array.isArray(d.cells) && d.cells.length === SLOTS) state.cells = d.cells.map(c => (c && BY[c.key]) ? { key: c.key, uid: ++state.uid } : null);
+      state.set = Object.assign({}, DEF, d.set || {});
+      state.views = Array.isArray(d.views) ? d.views : [];
+      state.filters = Object.assign(state.filters, d.filters || {});
+      if (!D.themes.some(t => t.id === state.set.theme)) state.set.theme = DEF.theme;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- построение ---------- */
+  function buildStatic() {
+    $('#bakerName').textContent = D.baker.name;
+    $('#bakerRole').textContent = D.baker.role;
+    $('#bakerQuote').textContent = D.baker.quote;
+    const prices = ITEMS.map(i => i.price);
+    $('#facts').innerHTML = [
+      SLOTS + ' ' + plural(SLOTS, 'ячейка', 'ячейки', 'ячеек'),
+      ITEMS.length + ' ' + plural(ITEMS.length, 'вид выпечки', 'вида выпечки', 'видов выпечки'),
+      Math.min(...prices) + '–' + Math.max(...prices) + ' ₽ за штуку', 'можно повторять'
+    ].map(t => `<li>${esc(t)}</li>`).join('');
+    $('#themeSelect').innerHTML = D.themes.map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
+    const words = D.marquee.concat(D.marquee);
+    $('#marquee').innerHTML = words.map(w => `<span>${esc(w)} <i>✳</i></span>`).join('');
+    $('#plan').innerHTML = D.plan.map(p => `<div style="flex:${p.minutes};background:linear-gradient(135deg,${p.from},${p.to});color:${p.ink}">${esc(p.label)} ${p.minutes}</div>`).join('');
+    $('#footNote').textContent = `Пекарня «${D.bakery}» · ${D.baker.name} · ${D.order} · план на ${D.plan.reduce((s, p) => s + p.minutes, 0)} минут`;
+    $('#scenQuote').textContent = D.scenario.quote;
+    $('#formulas').innerHTML = D.scenario.formulas.map(f => `<div class="formula">${f.parts.map(v => `<b>${v}</b>`).join('+')}=<b class="res">${esc(f.result)}</b>${f.note ? `<span>${esc(f.note)}</span>` : ''}</div>`).join('');
+    $('#statusChips').innerHTML = [`<button class="chipbtn is-on" data-status="all">Все</button>`]
+      .concat(D.statuses.map(s => `<button class="chipbtn" data-status="${s.id}" style="--c:${s.hue}"><i></i>${esc(s.name)}</button>`)).join('');
+    $('#itemFilter').innerHTML = `<option value="all">Вся выпечка</option>` + ITEMS.map(i => `<option value="${i.key}">${esc(i.name)}</option>`).join('');
+    $('#dStatus').innerHTML = D.statuses.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+  }
+  function buildShowcase() {
+    $('#showcase').innerHTML = ITEMS.map(it => `
+<button class="vcard" data-key="${it.key}" type="button" aria-label="Добавить: ${esc(it.name)}, ${it.price} рублей">
+  <span class="art" data-drag="${it.key}">${artSVG(it.key)}</span>
+  <span><span class="nm">${esc(it.name)}</span><span class="ds">${esc(it.note)}</span><span class="pr">${it.price} ₽ <small>/ 1 ячейка</small></span></span>
+  <span class="cnt">0</span><span class="lock">нет места</span></button>`).join('');
+    $('#bigCards').innerHTML = ITEMS.map(it => `
+<article class="big-card" style="--hue:${it.hue}">
+  <div class="art">${artSVG(it.key)}</div>
+  <div><h3>${esc(it.name)}</h3><div class="price">${it.price} ₽</div><p>${esc(it.note)}. Занимает одну ячейку, можно брать несколько раз.</p>
+  <div class="spec"><div><b>Вес</b><span>${it.weight} г</span></div><div><b>Состав</b><span>${esc(it.composition)}</span></div><div><b>Аллергены</b><span>${esc(it.allergens)}</span></div></div></div>
+  <button class="btn btn--primary add-big" data-key="${it.key}">Положить в коробку</button></article>`).join('');
+    $('#pips').innerHTML = Array.from({ length: SLOTS }, (_, i) => `<span class="pip" data-p="${i}"></span>`).join('');
+    $('#cells').innerHTML = Array.from({ length: SLOTS }, (_, i) => `
+<button class="cell is-empty" type="button" data-i="${i}" aria-label="Ячейка ${i + 1}, свободно">
+  <span class="slotmark"><i>место ${i + 1}</i></span><span class="remove">вынуть</span>
+  <span class="plate"><span class="nm">ячейка ${i + 1} · свободно</span><span class="pr">—</span></span></button>`).join('');
+    $('#bottomArt').innerHTML = bottomArt('bx');
+    $('#artBig').innerHTML = bottomArt('big');
+    $('#artOver').innerHTML = ['poppy', 'cherry', 'pretzel', 'poppy'].map(k => `<i>${artSVG(k)}</i>`).join('');
+    $('#dSlots').innerHTML = Array.from({ length: SLOTS }, (_, i) => `
+<label class="slotrow"><span>${i + 1}</span><select class="sel sel--sm" data-slot="${i}">
+<option value="">— свободно —</option>${ITEMS.map(it => `<option value="${it.key}">${esc(it.name)} · ${it.price} ₽</option>`).join('')}
+</select></label>`).join('');
+  }
+
+  /* ---------- коробка ---------- */
+  const cellEl = i => $('.cell[data-i="' + i + '"]');
+  function renderCells() {
+    for (let i = 0; i < SLOTS; i++) {
+      const cell = cellEl(i), data = state.cells[i], old = $('.cell-art', cell);
+      const nm = $('.plate .nm', cell), pr = $('.plate .pr', cell);
+      if (data) {
+        const it = BY[data.key];
+        if (!old || old.dataset.uid !== String(data.uid)) {
+          if (old) old.remove();
+          const wrap = document.createElement('span');
+          wrap.className = 'cell-art'; wrap.dataset.uid = data.uid; wrap.dataset.key = data.key;
+          wrap.innerHTML = `<span class="pastry-shadow"></span><span class="pastry" data-drag-cell="${i}">${artSVG(data.key)}</span>`;
+          cell.insertBefore(wrap, cell.firstChild);
+          if (!RM) {
+            wrap.classList.add('is-hopping');
+            $('.pastry', wrap).addEventListener('animationend', () => wrap.classList.remove('is-hopping'), { once: true });
+            setTimeout(() => wrap.classList.remove('is-hopping'), state.set.tempo + 260);
+          }
+        }
+        cell.classList.remove('is-empty'); nm.textContent = it.name; pr.textContent = it.price + ' ₽';
+        cell.setAttribute('aria-label', `Ячейка ${i + 1}: ${it.name}, ${it.price} рублей. Нажмите, чтобы вынуть`);
+      } else {
+        if (old && !old.classList.contains('is-leaving')) {
+          if (RM) old.remove();
+          else { old.classList.add('is-leaving'); const n = old; setTimeout(() => { if (n.parentNode) n.remove(); }, 320); }
+        }
+        cell.classList.add('is-empty'); nm.textContent = `ячейка ${i + 1} · свободно`; pr.textContent = '—';
+        cell.setAttribute('aria-label', `Ячейка ${i + 1}, свободно`);
+      }
+    }
+  }
+  let lastTotal = 0, odoRAF = 0;
+  function odometer(to) {
+    const el = $('#totalValue'); cancelAnimationFrame(odoRAF);
+    if (RM) { el.textContent = rub(to); return; }
+    const from = lastTotal, t0 = performance.now(), dur = 420;
+    const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = rub(from + (to - from) * e); if (k < 1) odoRAF = requestAnimationFrame(step); };
+    odoRAF = requestAnimationFrame(step);
+  }
+  function renderReceipt() {
+    const t = total(), n = count(), changed = t !== lastTotal;
+    $('#receiptLines').innerHTML = state.cells.map((c, i) => c
+      ? `<div class="rline"><span class="n">${i + 1}</span><span class="t">${esc(BY[c.key].name)}</span><span class="v">${BY[c.key].price} ₽</span></div>`
+      : `<div class="rline empty"><span class="n">${i + 1}</span><span class="t">— свободно —</span><span class="v">0 ₽</span></div>`).join('');
+    odometer(t);
+    if (changed && !RM) { const el = $('#totalValue'); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+    lastTotal = t;
+    $('#perPerson').textContent = 'по ' + (t / SLOTS).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + ' ₽ с человека';
+    $('#itemCount').textContent = n + ' ' + plural(n, 'штука', 'штуки', 'штук');
+    $('#boxCount').textContent = n; $('#freeLabel').textContent = 'свободно ' + free();
+    $('#mTotal').textContent = rub(t); $('#mFree').textContent = 'свободно ' + free() + ' · ' + n + '/' + SLOTS;
+    $('#comp').innerHTML = ITEMS.map(it => `<i style="width:${state.cells.filter(x => x && x.key === it.key).length / SLOTS * 100}%;background:${it.hue}"></i>`).join('');
+    $$('.pip').forEach((p, i) => { const c = state.cells[i]; p.classList.toggle('on', !!c); p.innerHTML = c ? artSVG(c.key) : ''; });
+    $$('.vcard').forEach(v => { const c = state.cells.filter(x => x && x.key === v.dataset.key).length; v.classList.toggle('has', c > 0); $('.cnt', v).textContent = '×' + c; });
+    $('#undoBtn').disabled = !state.history.length; $('#mUndo').disabled = !state.history.length;
+    document.body.classList.toggle('is-full', n === SLOTS);
+    renderStatus();
+  }
+  let statusTimer = 0;
+  function renderStatus() {
+    const s = $('#status'), n = count(); clearTimeout(statusTimer); $('#statusAct').hidden = true;
+    if (n === 0) { s.dataset.tone = 'info'; $('#statusIc').textContent = 'i'; $('#statusText').textContent = 'Коробка пустая. Коснитесь выпечки на витрине — она займёт первую свободную ячейку.'; }
+    else if (n < SLOTS) { s.dataset.tone = 'ok'; $('#statusIc').textContent = '✓'; $('#statusText').textContent = `В коробке ${n} ${plural(n, 'штука', 'штуки', 'штук')} на ${rub(total())}. Свободно ${free()} ${plural(free(), 'ячейка', 'ячейки', 'ячеек')} — нажмите на занятую, чтобы вынуть.`; }
+    else { s.dataset.tone = 'full'; $('#statusIc').textContent = '!'; $('#statusText').textContent = 'Коробка полна. Чтобы заменить выпечку, сначала выньте одну булочку — нажмите на занятую ячейку.'; $('#statusAct').hidden = false; }
+  }
+  function warnFull(quiet) {
+    const s = $('#status'); s.dataset.tone = 'bad'; $('#statusIc').textContent = '✕';
+    $('#statusText').textContent = 'Не помещается: все четыре ячейки заняты. Выньте одну булочку, чтобы положить другую.';
+    $('#statusAct').hidden = false;
+    const box = $('#box'); box.classList.remove('is-shake'); void box.offsetWidth; box.classList.add('is-shake');
+    setTimeout(() => box.classList.remove('is-shake'), 520);
+    Sound.full(); clearTimeout(statusTimer); statusTimer = setTimeout(renderStatus, 2600);
+    state.fullWarn++; if (!quiet && state.fullWarn < 3) toast('Коробка полна — сначала выньте одну булочку', 'bad');
+  }
+  function renderBox() { renderCells(); renderReceipt(); save(); }
+
+  function pushHistory() { state.history.push(state.cells.map(c => c ? Object.assign({}, c) : null)); if (state.history.length > 40) state.history.shift(); }
+  function addItem(key, opt) {
+    opt = opt || {}; if (!BY[key]) return { ok: false, index: -1 };
+    const i = (opt.index != null) ? opt.index : firstFree();
+    if (i < 0 || state.cells[i]) { warnFull(opt.quiet); return { ok: false, index: -1 }; }
+    if (!opt.noHistory) pushHistory();
+    state.cells[i] = { key: key, uid: ++state.uid };
+    renderBox(); Sound.pop(opt.delay || 0);
+    if (!RM) { crumbs(i); flyChip(i, BY[key].price); }
+    if (count() === SLOTS && !opt.quiet) celebrate();
+    return { ok: true, index: i };
+  }
+  function removeAt(i, opt) {
+    opt = opt || {}; if (!state.cells[i]) return false;
+    if (!opt.noHistory) pushHistory();
+    const it = BY[state.cells[i].key]; state.cells[i] = null;
+    renderBox(); Sound.lift(); if (!RM) puff(i);
+    if (!opt.quiet) toast(it.name + ' вынута · ' + rub(total()), 'ok', { label: 'Вернуть', fn: undoBox });
+    return true;
+  }
+  function clearBox() {
+    if (!count()) { toast('Коробка уже пустая'); return; }
+    pushHistory(); state.cells = new Array(SLOTS).fill(null); renderBox(); Sound.lift();
+    toast('Коробка очищена', 'ok', { label: 'Вернуть набор', fn: undoBox });
+  }
+  function undoBox() {
+    if (!state.history.length) { toast('Отменять нечего'); return; }
+    const prev = state.history.pop();
+    state.cells = prev.map((c, i) => { if (!c) return null; const cur = state.cells[i]; return (cur && cur.key === c.key) ? cur : { key: c.key, uid: ++state.uid }; });
+    renderBox(); Sound.tick(); toast('Действие отменено');
+  }
+  function randomFill() {
+    const empties = state.cells.map((c, i) => c ? -1 : i).filter(i => i >= 0);
+    if (!empties.length) { warnFull(); return; }
+    pushHistory();
+    empties.forEach((idx, k) => { state.cells[idx] = { key: ITEMS[Math.floor(Math.random() * ITEMS.length)].key, uid: ++state.uid }; Sound.pop(k * .1); });
+    renderBox(); if (!RM) empties.forEach((idx, k) => setTimeout(() => crumbs(idx), k * 90));
+    if (count() === SLOTS) celebrate();
+    toast('Собрали случайный набор · ' + rub(total()), 'ok');
+  }
+  let ribbonT = 0;
+  function celebrate() {
+    Sound.chord(); const r = $('#ribbon'); r.classList.add('show');
+    clearTimeout(ribbonT); ribbonT = setTimeout(() => r.classList.remove('show'), 2400);
+    if (RM) return;
+    const b = $('#box').getBoundingClientRect();
+    for (let i = 0; i < 26; i++) particle(b.left + b.width / 2, b.top + b.height / 2, rnd(-260, 260), rnd(-260, 120), ['#FFD400', '#E4322B', '#9BD64A', '#E08A2E', '#4C8DFF', '#FF4D9D'][i % 6], rnd(700, 1200));
+  }
+
+  /* ---------- частицы ---------- */
+  function particle(x, y, dx, dy, color, dur, size) {
+    if (!document.body.animate) return;
+    const el = document.createElement('span'); el.className = 'crumb';
+    el.style.cssText = `left:${x}px;top:${y}px;background:${color};width:${size || 7}px;height:${size || 7}px`;
+    document.body.appendChild(el);
+    const a = el.animate([{ transform: 'translate(-50%,-50%) scale(1) rotate(0deg)', opacity: 1 },
+      { transform: `translate(${dx}px,${dy + 140}px) scale(.3) rotate(${rnd(-260, 260)}deg)`, opacity: 0 }],
+      { duration: dur || 700, easing: 'cubic-bezier(.2,.7,.4,1)' });
+    a.onfinish = () => el.remove(); setTimeout(() => { if (el.parentNode) el.remove(); }, (dur || 700) + 250);
+  }
+  function crumbs(i) {
+    const n = state.set.crumbs; if (!n) return;
+    const r = cellEl(i).getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .62;
+    for (let k = 0; k < n; k++) particle(cx, cy, rnd(-70, 70), rnd(-90, -20), k % 3 ? '#C97A2B' : '#FFE0A6', rnd(520, 820), rnd(4, 8));
+  }
+  function puff(i) {
+    const r = cellEl(i).getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .5;
+    for (let k = 0; k < 8; k++) particle(cx, cy, rnd(-60, 60), rnd(-70, -10), '#FFF1DC', rnd(420, 700), rnd(3, 6));
+  }
+  function flyChip(i, price) {
+    if (!document.body.animate) return;
+    const from = cellEl(i).getBoundingClientRect(), to = $('#totalValue').getBoundingClientRect(); if (!to.width) return;
+    const el = document.createElement('div'); el.className = 'fly'; el.textContent = '+' + price + ' ₽';
+    el.style.left = (from.left + from.width / 2) + 'px'; el.style.top = (from.top + from.height / 2) + 'px';
+    document.body.appendChild(el);
+    const dx = to.left + to.width / 2 - (from.left + from.width / 2), dy = to.top + to.height / 2 - (from.top + from.height / 2);
+    const a = el.animate([{ transform: 'translate(-50%,-50%) scale(.7)', opacity: 0 },
+      { transform: 'translate(-50%,-140%) scale(1)', opacity: 1, offset: .3 },
+      { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.5)`, opacity: 0 }], { duration: 760, easing: 'cubic-bezier(.3,.8,.3,1)' });
+    a.onfinish = () => el.remove(); setTimeout(() => { if (el.parentNode) el.remove(); }, 1050);
+  }
+
+  /* ---------- тосты ---------- */
+  function toast(msg, tone, action) {
+    const box = $('#toasts'), el = document.createElement('div');
+    el.className = 'toast' + (tone ? ' ' + tone : '');
+    el.innerHTML = `<span class="ic">${tone === 'bad' ? '!' : tone === 'ok' ? '✓' : 'i'}</span><span>${esc(msg)}</span>`;
+    const close = () => { clearTimeout(t); el.classList.add('out'); setTimeout(() => el.remove(), 300); };
+    if (action) { const b = document.createElement('button'); b.textContent = action.label; b.addEventListener('click', () => { action.fn(); close(); }); el.appendChild(b); }
+    box.appendChild(el); while (box.children.length > 3) box.firstChild.remove();
+    const t = setTimeout(close, action ? 7000 : 4200);
+  }
+
+  /* ---------- перетаскивание выпечки ---------- */
+  let drag = null, justDragged = false;
+  function dragStart(e, src) {
+    if (e.button !== undefined && e.button !== 0) return;
+    drag = { src: src.src, key: src.key, index: src.index, x: e.clientX, y: e.clientY, active: false, ghost: null };
+    window.addEventListener('pointermove', dragMove, { passive: false });
+    window.addEventListener('pointerup', dragEnd); window.addEventListener('pointercancel', dragEnd);
+  }
+  function dragMove(e) {
+    if (!drag) return;
+    if (!drag.active) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 9) return;
+      drag.active = true;
+      const g = document.createElement('div'); g.className = 'drag-ghost'; g.innerHTML = artSVG(drag.key);
+      document.body.appendChild(g); drag.ghost = g; document.body.style.userSelect = 'none';
+    }
+    e.preventDefault();
+    drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px';
+    $$('.cell').forEach(c => c.classList.remove('is-drop', 'is-bad'));
+    const el = document.elementFromPoint(e.clientX, e.clientY), cell = el && el.closest ? el.closest('.cell') : null;
+    if (cell) cell.classList.add(state.cells[+cell.dataset.i] ? 'is-bad' : 'is-drop');
+  }
+  function dragEnd(e) {
+    window.removeEventListener('pointermove', dragMove); window.removeEventListener('pointerup', dragEnd); window.removeEventListener('pointercancel', dragEnd);
+    document.body.style.userSelect = '';
+    if (!drag) return; const d = drag; drag = null;
+    $$('.cell').forEach(c => c.classList.remove('is-drop', 'is-bad'));
+    if (!d.active) return;
+    justDragged = true; setTimeout(() => { justDragged = false; }, 320);
+    if (d.ghost) d.ghost.remove();
+    const el = document.elementFromPoint(e.clientX, e.clientY), cell = el && el.closest ? el.closest('.cell') : null;
+    if (d.src === 'showcase') { if (!cell) return; const i = +cell.dataset.i; if (state.cells[i]) warnFull(); else addItem(d.key, { index: i }); return; }
+    const inside = el && el.closest ? el.closest('.box') : null;
+    if (cell && +cell.dataset.i !== d.index) {
+      const i = +cell.dataset.i; pushHistory();
+      if (!state.cells[i]) { const it = state.cells[d.index]; state.cells[d.index] = null; state.cells[i] = { key: it.key, uid: ++state.uid }; }
+      else { const a = state.cells[d.index], b = state.cells[i]; state.cells[d.index] = { key: b.key, uid: ++state.uid }; state.cells[i] = { key: a.key, uid: ++state.uid }; }
+      renderBox(); Sound.pop();
+    } else if (!inside) removeAt(d.index);
+  }
+  function markNext(on) { $$('.cell').forEach(c => c.classList.remove('is-next')); if (!on) return; const i = firstFree(); if (i >= 0) cellEl(i).classList.add('is-next'); }
+
+  /* ---------- настройки ---------- */
+  const RANGES = [['hopRange', 'hop'], ['tempoRange', 'tempo'], ['scaleRange', 'scale'], ['crumbRange', 'crumbs'], ['lightRange', 'light'], ['glowRange', 'glow']];
+  function applySettings() {
+    const s = state.set, root = document.documentElement;
+    root.style.setProperty('--hop', (s.hop * .72).toFixed(1) + 'px');
+    root.style.setProperty('--tempo', s.tempo + 'ms');
+    root.style.setProperty('--pastry-scale', (s.scale / 100).toFixed(2));
+    root.style.setProperty('--glow', (s.glow / 100).toFixed(2));
+    const rad = s.light * Math.PI / 180;
+    root.style.setProperty('--sh-x', (Math.cos(rad) * 9).toFixed(1) + 'px');
+    root.style.setProperty('--sh-y', (Math.sin(rad) * 9 + 3).toFixed(1) + 'px');
+    root.style.setProperty('--light-deg', s.light + 'deg');
+    document.body.dataset.theme = s.theme;
+    document.body.classList.toggle('xray', s.xray);
+    document.body.classList.toggle('no-guides', !s.guides);
+    $('#hopOut').textContent = s.hop; $('#tempoOut').textContent = s.tempo + ' мс';
+    $('#scaleOut').textContent = s.scale + '%'; $('#crumbOut').textContent = s.crumbs;
+    $('#lightOut').textContent = s.light + '°'; $('#glowOut').textContent = s.glow + '%';
+    $('#xraySwitch').setAttribute('aria-checked', String(s.xray));
+    $('#guidesSwitch').setAttribute('aria-checked', String(s.guides));
+    $('#themeSelect').value = s.theme;
+    RANGES.forEach(([id, k]) => { const el = $('#' + id); el.value = s[k]; el.style.setProperty('--p', ((s[k] - +el.min) / (+el.max - +el.min) * 100).toFixed(1)); });
+    $('#soundBtn').setAttribute('aria-pressed', String(s.sound));
+    $('#soundLabel').textContent = s.sound ? 'Звук вкл' : 'Звук выкл';
+    $('#artXray').textContent = s.xray ? 'Выключить рентген' : 'Рентген в коробке';
+  }
+
+  /* ---------- журнал ---------- */
+  function visibleOrders() {
+    const f = state.filters, q = f.q.trim().toLowerCase();
+    let list = state.orders.filter(o => {
+      if (f.status !== 'all' && o.status !== f.status) return false;
+      if (f.item !== 'all' && !o.items.includes(f.item)) return false;
+      if (!q) return true;
+      const hay = (o.name + ' ' + (o.note || '') + ' ' + o.items.map(k => BY[k] ? BY[k].name : '').join(' ')).toLowerCase();
+      return hay.includes(q);
+    });
+    const sum = o => itemsTotal(o.items);
+    const by = {
+      new: (a, b) => new Date(b.created) - new Date(a.created),
+      old: (a, b) => new Date(a.created) - new Date(b.created),
+      'sum-desc': (a, b) => sum(b) - sum(a),
+      'sum-asc': (a, b) => sum(a) - sum(b),
+      name: (a, b) => a.name.localeCompare(b.name, 'ru')
+    }[f.sort];
+    if (by) list = list.slice().sort(by);
+    return list;
+  }
+  function renderOrders() {
+    const list = visibleOrders(), ul = $('#ordersList');
+    ul.innerHTML = list.map(o => {
+      const st = ST[o.status] || D.statuses[0], sum = itemsTotal(o.items);
+      const cells = Array.from({ length: SLOTS }, (_, i) => o.items[i]
+        ? `<i class="oi" title="${esc(BY[o.items[i]].name)}">${artSVG(o.items[i])}</i>`
+        : `<i class="oi oi--empty"></i>`).join('');
+      return `<li class="orow${state.sel.has(o.id) ? ' is-selected' : ''}" data-id="${esc(o.id)}" draggable="true">
+  <span class="ohandle" aria-hidden="true">⠿</span>
+  <label class="ocheck"><input type="checkbox" data-sel="${esc(o.id)}"${state.sel.has(o.id) ? ' checked' : ''} aria-label="Выбрать заказ ${esc(o.name)}"><span></span></label>
+  <button class="omain" data-open="${esc(o.id)}"><span class="oname">${esc(o.name)} <em>${esc(o.id)}</em></span><span class="onote">${esc(o.note || 'без заметки')}</span></button>
+  <span class="oitems">${cells}</span>
+  <span class="ototal">${rub(sum)}</span>
+  <span class="obadge" style="--c:${st.hue}">${esc(st.name)}</span>
+  <span class="otime" title="${esc(new Date(o.created).toLocaleString('ru-RU'))}">${hhmm(o.created)}<em>${timeAgo(o.created)}</em></span>
+  <span class="oacts">
+    <button class="ib" data-up="${esc(o.id)}" title="Выше в очереди" aria-label="Выше">▲</button>
+    <button class="ib" data-down="${esc(o.id)}" title="Ниже в очереди" aria-label="Ниже">▼</button>
+    <button class="ib" data-dup="${esc(o.id)}" title="Дублировать" aria-label="Дублировать">⧉</button>
+    <button class="ib ib--danger" data-del="${esc(o.id)}" title="Удалить" aria-label="Удалить">✕</button>
+  </span></li>`;
+    }).join('');
+    $('#ordersEmpty').hidden = list.length > 0;
+    $('#journalCount') && ($('#journalCount').textContent = list.length);
+    const allSel = list.length > 0 && list.every(o => state.sel.has(o.id));
+    $('#selectAll').checked = allSel;
+    $('#bulkBar').hidden = state.sel.size === 0;
+    $('#bulkCount').textContent = state.sel.size + ' ' + plural(state.sel.size, 'заказ выбран', 'заказа выбрано', 'заказов выбрано');
+    $$('#statusChips .chipbtn').forEach(b => b.classList.toggle('is-on', b.dataset.status === state.filters.status));
+    $('#itemFilter').value = state.filters.item; $('#sortSelect').value = state.filters.sort;
+    renderStats(); renderViews();
+  }
+  function renderViews() {
+    $('#viewsRow').innerHTML = state.views.length
+      ? state.views.map(v => `<span class="vchip"><button data-view="${esc(v.id)}">${esc(v.name)}</button><i data-viewdel="${esc(v.id)}" role="button" tabindex="0" aria-label="Удалить вид">✕</i></span>`).join('')
+      : `<span class="v-empty">сохранённых видов пока нет</span>`;
+  }
+  function stats() {
+    const os = state.orders, revenue = os.reduce((s, o) => s + itemsTotal(o.items), 0);
+    const byItem = ITEMS.map(it => ({ it, n: os.reduce((s, o) => s + o.items.filter(k => k === it.key).length, 0) }));
+    const byStatus = D.statuses.map(s => ({ s, n: os.filter(o => o.status === s.id).length }));
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
+      const next = d.getTime() + 86400000;
+      const v = os.filter(o => { const t = new Date(o.created).getTime(); return t >= d.getTime() && t < next; }).reduce((s, o) => s + itemsTotal(o.items), 0);
+      days.push({ label: d.toLocaleDateString('ru-RU', { weekday: 'short' }), v });
+    }
+    return { revenue, count: os.length, avg: os.length ? revenue / os.length : 0, byItem, byStatus, days };
+  }
+  function renderStats() {
+    const s = stats();
+    $('#statRevenue').textContent = rub(s.revenue);
+    $('#statOrders').textContent = s.count + ' ' + plural(s.count, 'заказ', 'заказа', 'заказов');
+    $('#statAvg').textContent = rub(s.avg);
+    const top = s.byItem.slice().sort((a, b) => b.n - a.n)[0];
+    $('#statTop').textContent = top && top.n ? top.it.name : '—';
+    $('#statTopCount').textContent = top && top.n ? top.n + ' ' + plural(top.n, 'штука', 'штуки', 'штук') + ' за всё время' : 'пока пусто';
+
+    const max = Math.max(1, ...s.byItem.map(b => b.n));
+    $('#chartBars').innerHTML = `<svg viewBox="0 0 320 132" class="bars" role="img" aria-label="Популярность выпечки">
+<defs>${s.byItem.map((b, i) => `<pattern id="pat${i}" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${b.it.hue}"/><rect width="3" height="8" fill="#000" opacity=".18"/></pattern>`).join('')}</defs>
+${s.byItem.map((b, i) => {
+      const y = 14 + i * 40, w = Math.max(2, b.n / max * 190);
+      return `<text x="0" y="${y + 15}" class="bl">${esc(b.it.short)}</text>
+<rect x="72" y="${y}" width="190" height="22" rx="7" class="bt"/>
+<rect x="72" y="${y}" width="${w}" height="22" rx="7" fill="url(#pat${i})"/>
+<text x="${72 + w + 8}" y="${y + 16}" class="bv">${b.n}</text>`;
+    }).join('')}</svg>`;
+
+    const tot = Math.max(1, s.byStatus.reduce((a, b) => a + b.n, 0));
+    let off = 0;
+    const rings = s.byStatus.map(b => {
+      const frac = b.n / tot, len = frac * 289;
+      const el = `<circle cx="60" cy="60" r="46" fill="none" stroke="${b.s.hue}" stroke-width="16" stroke-dasharray="${len} ${289 - len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)" opacity="${b.n ? 1 : .12}"/>`;
+      off += len; return el;
+    }).join('');
+    $('#chartStatus').innerHTML = `<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="Статусы заказов">
+<circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16"/>${rings}
+<text x="60" y="56" text-anchor="middle" class="dv">${s.count}</text><text x="60" y="74" text-anchor="middle" class="dl">заказов</text></svg>
+<ul class="legend">${s.byStatus.map(b => `<li><i style="background:${b.s.hue}"></i>${esc(b.s.name)}<b>${b.n}</b></li>`).join('')}</ul></div>`;
+
+    const mx = Math.max(1, ...s.days.map(d => d.v)), W = 320, H = 74;
+    const pts = s.days.map((d, i) => [10 + i * ((W - 20) / 6), H - 12 - (d.v / mx) * (H - 26)]);
+    const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+    $('#chartSpark').innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Выручка за семь дней">
+<defs><linearGradient id="sparkG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD400"/><stop offset=".55" stop-color="#E08A2E"/><stop offset="1" stop-color="#E4322B"/></linearGradient>
+<linearGradient id="sparkF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB300" stop-opacity=".45"/><stop offset="1" stop-color="#FFB300" stop-opacity="0"/></linearGradient></defs>
+<path d="${line} L ${W - 10} ${H - 12} L 10 ${H - 12} Z" fill="url(#sparkF)"/>
+<path d="${line}" fill="none" stroke="url(#sparkG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+${pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="#FFF4E2"/>`).join('')}</svg>
+<div class="spark-x">${s.days.map(d => `<span>${esc(d.label)}</span>`).join('')}</div>`;
+  }
+
+  /* ---------- мутации журнала ---------- */
+  async function createOrder(payload) {
+    const temp = { id: uid('tmp-'), name: payload.name, note: payload.note, items: payload.items.slice(), status: payload.status, created: new Date().toISOString() };
+    state.orders.unshift(temp); renderOrders(); flashRow(temp.id);
+    try {
+      if (state.mode === 'server') { const r = await api('api/orders', 'POST', payload); state.orders = state.orders.map(o => o.id === temp.id ? r.order : o); }
+      else localOrdersSave();
+      Sound.save(); toast('Заказ «' + temp.name + '» сохранён · ' + rub(itemsTotal(temp.items)), 'ok');
+      renderOrders();
+    } catch (e) { state.orders = state.orders.filter(o => o.id !== temp.id); renderOrders(); toast('Не удалось сохранить: ' + e.message, 'bad'); }
+  }
+  async function patchOrder(id, patch, quiet) {
+    const prev = state.orders.find(o => o.id === id); if (!prev) return;
+    const backup = Object.assign({}, prev);
+    Object.assign(prev, patch); renderOrders(); flashRow(id);
+    try {
+      if (state.mode === 'server') { const r = await api('api/orders/' + encodeURIComponent(id), 'PATCH', patch); state.orders = state.orders.map(o => o.id === id ? r.order : o); }
+      else localOrdersSave();
+      if (!quiet) { Sound.tick(); toast('Заказ обновлён', 'ok'); }
+      renderOrders();
+    } catch (e) { state.orders = state.orders.map(o => o.id === id ? backup : o); renderOrders(); toast('Изменение не сохранено: ' + e.message, 'bad'); }
+  }
+  async function deleteOrders(ids) {
+    const removed = state.orders.filter(o => ids.includes(o.id)); if (!removed.length) return;
+    const positions = removed.map(o => ({ o, i: state.orders.indexOf(o) }));
+    state.orders = state.orders.filter(o => !ids.includes(o.id));
+    ids.forEach(id => state.sel.delete(id));
+    renderOrders(); Sound.lift();
+    try {
+      if (state.mode === 'server') await api('api/orders/bulk-delete', 'POST', { ids });
+      else localOrdersSave();
+    } catch (e) { toast('Удаление не подтверждено сервером: ' + e.message, 'bad'); }
+    toast(removed.length === 1 ? 'Заказ «' + removed[0].name + '» удалён' : removed.length + ' ' + plural(removed.length, 'заказ удалён', 'заказа удалено', 'заказов удалено'), 'ok',
+      { label: 'Вернуть', fn: () => restoreOrders(positions) });
+  }
+  async function restoreOrders(positions) {
+    positions.sort((a, b) => a.i - b.i).forEach(p => state.orders.splice(Math.min(p.i, state.orders.length), 0, p.o));
+    renderOrders();
+    try {
+      if (state.mode === 'server') { const r = await api('api/orders/restore', 'POST', { orders: positions.map(p => p.o) }); state.orders = r.orders; }
+      else localOrdersSave();
+      renderOrders(); toast('Возвращено в журнал', 'ok');
+    } catch (e) { toast('Не удалось вернуть: ' + e.message, 'bad'); }
+  }
+  async function reorder(ids) {
+    const map = new Map(state.orders.map(o => [o.id, o]));
+    const next = ids.map(id => map.get(id)).filter(Boolean);
+    state.orders.forEach(o => { if (!ids.includes(o.id)) next.push(o); });
+    state.orders = next; renderOrders();
+    try {
+      if (state.mode === 'server') { const r = await api('api/orders/reorder', 'POST', { ids }); state.orders = r.orders; renderOrders(); }
+      else localOrdersSave();
+    } catch (e) { toast('Порядок не сохранён: ' + e.message, 'bad'); }
+  }
+  function move(id, dir) {
+    const ids = state.orders.map(o => o.id), i = ids.indexOf(id), j = i + dir;
+    if (i < 0 || j < 0 || j >= ids.length) return;
+    ids.splice(j, 0, ids.splice(i, 1)[0]); reorder(ids); Sound.tick();
+  }
+  function flashRow(id) {
+    requestAnimationFrame(() => { const row = $('.orow[data-id="' + CSS.escape(id) + '"]'); if (row) { row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 900); } });
+  }
+  async function duplicateOrder(id) {
+    const o = state.orders.find(x => x.id === id); if (!o) return;
+    await createOrder({ name: o.name + ' · копия', note: o.note, items: o.items.slice(), status: 'new' });
+  }
+
+  /* ---------- ящик заказа ---------- */
+  function openDrawer(id) {
+    const isNew = !id;
+    const o = isNew ? null : state.orders.find(x => x.id === id);
+    if (!isNew && !o) return;
+    state.drawer.id = isNew ? null : id;
+    state.drawer.items = isNew ? state.cells.map(c => c ? c.key : null) : Array.from({ length: SLOTS }, (_, i) => o.items[i] || null);
+    $('#drawerTitle').textContent = isNew ? 'Новый набор из коробки' : o.name;
+    $('#drawerKicker').textContent = isNew ? 'Создание заказа' : 'Заказ ' + o.id;
+    $('#dName').value = isNew ? 'Набор на четверых' : o.name;
+    $('#dNote').value = isNew ? '' : (o.note || '');
+    $('#dStatus').value = isNew ? 'new' : o.status;
+    $$('#dSlots select').forEach((s, i) => { s.value = state.drawer.items[i] || ''; });
+    $('#dDelete').hidden = isNew; $('#dDuplicate').hidden = isNew;
+    $('#dMeta').textContent = isNew ? 'Состав взят из текущей коробки в мастерской.' : 'Создан ' + new Date(o.created).toLocaleString('ru-RU') + ' · ' + timeAgo(o.created) + ' назад';
+    updateDrawerTotal();
+    $('#scrim').hidden = false; $('#drawer').hidden = false;
+    requestAnimationFrame(() => { document.body.classList.add('drawer-open'); $('#drawer').classList.add('is-open'); $('#scrim').classList.add('is-open'); $('#dName').focus(); });
+  }
+  function closeDrawer() {
+    $('#drawer').classList.remove('is-open'); $('#scrim').classList.remove('is-open'); document.body.classList.remove('drawer-open');
+    setTimeout(() => { $('#drawer').hidden = true; $('#scrim').hidden = true; }, 260);
+  }
+  function updateDrawerTotal() { $('#dTotal').textContent = rub(itemsTotal(state.drawer.items)); }
+  function drawerPayload() {
+    const name = $('#dName').value.trim() || 'Без имени';
+    return { name: name.slice(0, 60), note: $('#dNote').value.trim().slice(0, 200), status: $('#dStatus').value, items: state.drawer.items.filter(Boolean) };
+  }
+  async function saveDrawer() {
+    const p = drawerPayload();
+    if (!p.items.length) { toast('Добавьте хотя бы одну булочку', 'bad'); return; }
+    if (state.drawer.id) { await patchOrder(state.drawer.id, p); }
+    else { await createOrder(p); }
+    closeDrawer();
+  }
+
+  /* ---------- экспорт ---------- */
+  function download(name, text, type) {
+    const blob = new Blob([text], { type: type || 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  const stamp = () => { const d = new Date(); return d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); };
+  function receiptSVG(items, title, note) {
+    const defs = $('#svgDefs').innerHTML, arr = Array.from({ length: SLOTS }, (_, i) => items[i] || null), t = itemsTotal(arr);
+    const rows = arr.map((k, i) => {
+      const y = 300 + i * 112;
+      if (!k) return `<g opacity=".45"><rect x="46" y="${y - 52}" width="96" height="96" rx="14" fill="none" stroke="#B08A5E" stroke-width="2" stroke-dasharray="7 6"/><text x="164" y="${y}" font-family="monospace" font-size="21" fill="#8A6238">ячейка ${i + 1} — свободно</text><text x="674" y="${y}" text-anchor="end" font-family="monospace" font-size="21" fill="#8A6238">0 ₽</text></g>`;
+      const it = BY[k];
+      return `<g><rect x="46" y="${y - 52}" width="96" height="96" rx="14" fill="#FFE7BE"/><ellipse cx="94" cy="${y + 34}" rx="30" ry="6" fill="#8B5A2B" opacity=".3"/>
+<svg x="52" y="${y - 48}" width="84" height="84" viewBox="0 0 200 200"><use href="#${it.art}"/></svg>
+<text x="164" y="${y - 6}" font-family="monospace" font-size="23" fill="#2A1408">${i + 1}. ${esc(it.name)}</text>
+<text x="164" y="${y + 24}" font-family="monospace" font-size="16" fill="#8A6238">${it.weight} г · одна ячейка</text>
+<text x="674" y="${y + 4}" text-anchor="end" font-family="monospace" font-size="26" font-weight="bold" fill="#2A1408">${it.price} ₽</text></g>`;
+    }).join('');
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900" viewBox="0 0 720 900"><defs>${defs}</defs>
+<rect width="720" height="900" fill="#FFF4E2"/><rect width="720" height="120" fill="#FFD400"/>
+<text x="46" y="60" font-family="sans-serif" font-size="34" font-weight="bold" fill="#2A1408">КОРОЧКА · ЧЕК</text>
+<text x="46" y="92" font-family="monospace" font-size="17" fill="#7A3B00">${esc(title || 'коробка из булочной')}</text>
+<text x="674" y="92" text-anchor="end" font-family="monospace" font-size="15" fill="#7A3B00">${stamp()}</text>
+<text x="46" y="180" font-family="monospace" font-size="18" fill="#8A6238">ЯЧЕЙКИ ${arr.filter(Boolean).length} / ${SLOTS} · СВОБОДНО ${arr.filter(x => !x).length}</text>
+<text x="46" y="212" font-family="monospace" font-size="15" fill="#B08A5E">${esc(note || 'набор на четырёх друзей')}</text>
+<line x1="46" y1="230" x2="674" y2="230" stroke="#B08A5E" stroke-width="2" stroke-dasharray="9 7"/>${rows}
+<line x1="46" y1="742" x2="674" y2="742" stroke="#B08A5E" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="46" y="800" font-family="monospace" font-size="20" fill="#8A6238">ИТОГО</text>
+<text x="674" y="806" text-anchor="end" font-family="sans-serif" font-size="52" font-weight="bold" fill="#2A1408">${t} ₽</text>
+<text x="46" y="846" font-family="monospace" font-size="17" fill="#8A6238">по ${(t / SLOTS).toLocaleString('ru-RU', { maximumFractionDigits: 1 })} ₽ с человека</text>
+<text x="674" y="846" text-anchor="end" font-family="monospace" font-size="15" fill="#B08A5E">пекарня Марата</text></svg>`;
+  }
+  function receiptText() {
+    const lines = ['КОРОЧКА · ЧЕК', 'коробка из булочной · ' + stamp(), '—'.repeat(28)];
+    state.cells.forEach((c, i) => lines.push((i + 1) + '. ' + (c ? BY[c.key].name + ' — ' + BY[c.key].price + ' ₽' : 'свободно')));
+    lines.push('—'.repeat(28), 'ИТОГО: ' + total() + ' ₽', count() + ' ' + plural(count(), 'штука', 'штуки', 'штук') + ' · свободно ' + free());
+    return lines.join('\n');
+  }
+  async function copyReceipt() {
+    const txt = receiptText();
+    try { await navigator.clipboard.writeText(txt); toast('Чек скопирован', 'ok'); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('Чек скопирован', 'ok'); } catch (_) { toast('Скопируйте вручную или сохраните SVG', 'bad'); }
+      ta.remove();
+    }
+  }
+
+  /* ---------- проверка ---------- */
+  let testToken = 0;
+  function logRow(i, text) {
+    const log = $('#checkLog'), empty = $('.log-empty', log); if (empty) empty.remove();
+    const li = document.createElement('li'); li.className = 'log-row run';
+    li.innerHTML = `<span class="i">${String(i).padStart(2, '0')}</span><span class="t">${esc(text)}</span><span class="v"></span><span class="b">…</span>`;
+    log.appendChild(li); return li;
+  }
+  function setRow(li, ok, val) { li.className = 'log-row ' + (ok ? 'pass' : 'fail'); $('.v', li).textContent = val; $('.b', li).textContent = ok ? '✓' : '✕'; }
+  function execStep(st) {
+    if (st.action === 'add') return addItem(st.key, { quiet: true, index: st.index });
+    if (st.action === 'remove') return { ok: removeAt(st.index, { quiet: true }) };
+    if (st.action === 'clear') { clearBox(); return { ok: true }; }
+    return { ok: false };
+  }
+  function expectation(st, res) {
+    const e = st.expect || {};
+    if (e.rejected === true && (!res || res.ok !== false)) return false;
+    if (e.count != null && count() !== e.count) return false;
+    if (e.total != null && total() !== e.total) return false;
+    if (e.free != null && free() !== e.free) return false;
+    return true;
+  }
+  function finishTest() { state.testing = false; document.body.classList.remove('is-testing'); $('#checkRun').hidden = false; $('#checkStop').hidden = true; }
+  async function runCheck() {
+    const token = ++testToken, steps = D.scenario.steps;
+    state.testing = true; document.body.classList.add('is-testing');
+    $('#checkRun').hidden = true; $('#checkStop').hidden = false;
+    $('#checkLog').innerHTML = ''; $('#checkSum').hidden = true;
+    pushHistory(); state.cells = new Array(SLOTS).fill(null); renderBox();
+    let passed = 0;
+    for (let i = 0; i < steps.length; i++) {
+      if (token !== testToken) return;
+      const st = steps[i], li = logRow(i + 1, st.title);
+      await sleep(RM ? 120 : 520); if (token !== testToken) return;
+      const res = execStep(st);
+      await sleep(RM ? 60 : 360); if (token !== testToken) return;
+      const ok = expectation(st, res); if (ok) passed++;
+      setRow(li, ok, st.label || '');
+      await sleep(RM ? 60 : 260);
+    }
+    if (token !== testToken) return;
+    const sum = $('#checkSum'), all = passed === steps.length;
+    sum.hidden = false; sum.className = 'check-sum ' + (all ? 'pass' : 'fail');
+    sum.innerHTML = `<span>${all ? '✓ Проверка пройдена' : '✕ Есть расхождения'} · ${passed} / ${steps.length}</span><span class="sum-total">итог на коробке: ${rub(total())}</span>`;
+    finishTest();
+    toast(all ? `Проверка пройдена: ${passed} из ${steps.length}` : 'Проверка нашла расхождения', all ? 'ok' : 'bad', { label: 'Вернуть набор', fn: undoBox });
+  }
+
+  /* ---------- события ---------- */
+  function bind() {
+    const showcase = $('#showcase'), cells = $('#cells');
+    showcase.addEventListener('click', e => { const c = e.target.closest('.vcard'); if (!c || justDragged) return; Sound.resume(); addItem(c.dataset.key); });
+    showcase.addEventListener('pointerover', e => { if (e.target.closest('.vcard')) markNext(true); });
+    showcase.addEventListener('pointerout', e => { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('.vcard')) markNext(false); });
+    showcase.addEventListener('focusin', () => markNext(true));
+    showcase.addEventListener('focusout', () => markNext(false));
+    showcase.addEventListener('pointerdown', e => { const a = e.target.closest('[data-drag]'); if (!a) return; Sound.resume(); dragStart(e, { src: 'showcase', key: a.dataset.drag, index: -1 }); });
+    cells.addEventListener('click', e => {
+      const c = e.target.closest('.cell'); if (!c || justDragged) return; Sound.resume();
+      const i = +c.dataset.i;
+      if (state.cells[i]) removeAt(i);
+      else { toast('Ячейка ' + (i + 1) + ' свободна — выберите выпечку на витрине'); c.classList.add('is-next'); setTimeout(() => c.classList.remove('is-next'), 1200); }
+    });
+    cells.addEventListener('pointerdown', e => { const p = e.target.closest('[data-drag-cell]'); if (!p) return; const i = +p.dataset.dragCell; if (!state.cells[i]) return; Sound.resume(); dragStart(e, { src: 'cell', key: state.cells[i].key, index: i }); });
+    $('#bigCards').addEventListener('click', e => { const b = e.target.closest('.add-big'); if (!b) return; Sound.resume(); addItem(b.dataset.key); document.getElementById('studio').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); });
+    $('#statusAct').addEventListener('click', () => { for (let i = SLOTS - 1; i >= 0; i--) if (state.cells[i]) { removeAt(i); break; } });
+    $('#undoBtn').addEventListener('click', undoBox); $('#mUndo').addEventListener('click', undoBox);
+    $('#clearBtn').addEventListener('click', clearBox);
+    $('#randomBtn').addEventListener('click', randomFill); $('#randomBtn2').addEventListener('click', randomFill);
+    $('#copyBtn').addEventListener('click', copyReceipt);
+    $('#exportBtn2').addEventListener('click', () => { download('korochka-chek-' + Date.now() + '.svg', receiptSVG(state.cells.map(c => c ? c.key : null))); toast('SVG-чек сохранён', 'ok'); });
+
+    const openNew = () => { if (!count()) { toast('Сначала положите хотя бы одну булочку', 'bad'); return; } openDrawer(null); };
+    $('#saveOrderBtn').addEventListener('click', openNew);
+    $('#saveOrderBtn2').addEventListener('click', openNew);
+    $('#saveOrderBtnM').addEventListener('click', () => { $('#mnav').classList.remove('is-open'); openNew(); });
+    $('#mSave').addEventListener('click', openNew);
+    $('#newOrderBtn').addEventListener('click', () => openDrawer(null));
+
+    $('#soundBtn').addEventListener('click', () => { state.set.sound = !state.set.sound; Sound.resume(); Sound.mute(state.set.sound); applySettings(); save(); if (state.set.sound) Sound.tick(); });
+    RANGES.forEach(([id, k]) => $('#' + id).addEventListener('input', e => { state.set[k] = +e.target.value; applySettings(); save(); }));
+    $('#themeSelect').addEventListener('change', e => { state.set.theme = e.target.value; applySettings(); save(); Sound.tick(); });
+    $('#xraySwitch').addEventListener('click', () => { state.set.xray = !state.set.xray; applySettings(); save(); Sound.tick(); });
+    $('#guidesSwitch').addEventListener('click', () => { state.set.guides = !state.set.guides; applySettings(); save(); Sound.tick(); });
+    $('#resetSettings').addEventListener('click', () => { const s = state.set.sound; state.set = Object.assign({}, DEF, { sound: s }); applySettings(); save(); toast('Настройки мастерской сброшены'); });
+    const xray = () => { state.set.xray = !state.set.xray; applySettings(); save(); };
+    $('#artXray').addEventListener('click', () => { xray(); document.getElementById('studio').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); });
+    $('#artXray2').addEventListener('click', xray);
+    $('#artToggle').addEventListener('click', e => { const f = $('#artFrame'); f.classList.toggle('covered'); e.currentTarget.textContent = f.classList.contains('covered') ? 'Убрать выпечку — показать дно' : 'Показать выпечку сверху'; Sound.tick(); });
+    $('#artDownload').addEventListener('click', () => { download('korochka-dno.svg', bottomArt('dl', '#8B5A2B', { bg: '#FFE7BE', size: true })); toast('Рисунок дна сохранён', 'ok'); });
+    $('#checkRun').addEventListener('click', runCheck);
+    $('#checkStop').addEventListener('click', () => { testToken++; finishTest(); toast('Прогон остановлен'); });
+
+    /* журнал */
+    $('#orderSearch').addEventListener('input', e => { state.filters.q = e.target.value; renderOrders(); save(); });
+    $('#statusChips').addEventListener('click', e => { const b = e.target.closest('.chipbtn'); if (!b) return; state.filters.status = b.dataset.status; renderOrders(); save(); Sound.tick(); });
+    $('#itemFilter').addEventListener('change', e => { state.filters.item = e.target.value; renderOrders(); save(); });
+    $('#sortSelect').addEventListener('change', e => { state.filters.sort = e.target.value; renderOrders(); save(); });
+    $('#resetFilters').addEventListener('click', () => { state.filters = { q: '', status: 'all', item: 'all', sort: 'manual' }; $('#orderSearch').value = ''; renderOrders(); save(); });
+    $('#selectAll').addEventListener('change', e => {
+      const list = visibleOrders();
+      if (e.target.checked) list.forEach(o => state.sel.add(o.id)); else list.forEach(o => state.sel.delete(o.id));
+      renderOrders();
+    });
+    $('#bulkClear').addEventListener('click', () => { state.sel.clear(); renderOrders(); });
+    $('#bulkDelete').addEventListener('click', () => deleteOrders(Array.from(state.sel)));
+    $('#bulkReady').addEventListener('click', async () => { const ids = Array.from(state.sel); for (const id of ids) await patchOrder(id, { status: 'ready' }, true); toast(ids.length + ' ' + plural(ids.length, 'заказ готов', 'заказа готовы', 'заказов готовы'), 'ok'); });
+    $('#bulkPicked').addEventListener('click', async () => { const ids = Array.from(state.sel); for (const id of ids) await patchOrder(id, { status: 'picked' }, true); toast('Отмечено как выдано: ' + ids.length, 'ok'); });
+
+    const list = $('#ordersList');
+    list.addEventListener('change', e => {
+      const cb = e.target.closest('[data-sel]'); if (!cb) return;
+      if (cb.checked) state.sel.add(cb.dataset.sel); else state.sel.delete(cb.dataset.sel);
+      renderOrders();
+    });
+    list.addEventListener('click', e => {
+      const open = e.target.closest('[data-open]'), dup = e.target.closest('[data-dup]'), del = e.target.closest('[data-del]'),
+        up = e.target.closest('[data-up]'), down = e.target.closest('[data-down]');
+      if (open) { openDrawer(open.dataset.open); return; }
+      if (dup) { duplicateOrder(dup.dataset.dup); return; }
+      if (del) { deleteOrders([del.dataset.del]); return; }
+      if (up) { move(up.dataset.up, -1); return; }
+      if (down) { move(down.dataset.down, 1); }
+    });
+    let dragId = null;
+    list.addEventListener('dragstart', e => { const row = e.target.closest('.orow'); if (!row) return; dragId = row.dataset.id; row.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', dragId); } catch (_) {} });
+    list.addEventListener('dragend', () => { dragId = null; $$('.orow').forEach(r => r.classList.remove('dragging', 'drag-over')); });
+    list.addEventListener('dragover', e => { const row = e.target.closest('.orow'); if (!row || !dragId || row.dataset.id === dragId) return; e.preventDefault(); $$('.orow').forEach(r => r.classList.remove('drag-over')); row.classList.add('drag-over'); });
+    list.addEventListener('drop', e => {
+      const row = e.target.closest('.orow'); if (!row || !dragId) return; e.preventDefault();
+      const ids = visibleOrders().map(o => o.id), from = ids.indexOf(dragId), to = ids.indexOf(row.dataset.id);
+      if (from < 0 || to < 0) return;
+      ids.splice(to, 0, ids.splice(from, 1)[0]);
+      state.filters.sort = 'manual'; $('#sortSelect').value = 'manual';
+      reorder(ids); Sound.tick();
+    });
+
+    /* виды */
+    $('#saveViewBtn').addEventListener('click', () => { $('#viewNameWrap').hidden = false; $('#viewNameInput').value = ''; $('#viewNameInput').focus(); });
+    $('#viewNameCancel').addEventListener('click', () => { $('#viewNameWrap').hidden = true; });
+    const addView = () => {
+      const name = $('#viewNameInput').value.trim(); if (!name) { $('#viewNameInput').focus(); return; }
+      state.views.push({ id: uid('v-'), name: name.slice(0, 24), filters: Object.assign({}, state.filters) });
+      $('#viewNameWrap').hidden = true; save(); renderViews(); toast('Вид «' + name + '» сохранён', 'ok');
+    };
+    $('#viewNameOk').addEventListener('click', addView);
+    $('#viewNameInput').addEventListener('keydown', e => { if (e.key === 'Enter') addView(); if (e.key === 'Escape') $('#viewNameWrap').hidden = true; });
+    $('#viewsRow').addEventListener('click', e => {
+      const apply = e.target.closest('[data-view]'), del = e.target.closest('[data-viewdel]');
+      if (apply) { const v = state.views.find(x => x.id === apply.dataset.view); if (!v) return; state.filters = Object.assign({}, v.filters); $('#orderSearch').value = state.filters.q; renderOrders(); save(); Sound.tick(); toast('Вид «' + v.name + '» применён'); }
+      if (del) { state.views = state.views.filter(x => x.id !== del.dataset.viewdel); save(); renderViews(); }
+    });
+
+    /* ящик */
+    $('#dClose').addEventListener('click', closeDrawer);
+    $('#scrim').addEventListener('click', closeDrawer);
+    $('#dSlots').addEventListener('change', e => { const s = e.target.closest('[data-slot]'); if (!s) return; state.drawer.items[+s.dataset.slot] = s.value || null; updateDrawerTotal(); Sound.tick(); });
+    $('#dSave').addEventListener('click', saveDrawer);
+    $('#dDuplicate').addEventListener('click', async () => { const id = state.drawer.id; closeDrawer(); if (id) await duplicateOrder(id); });
+    $('#dExport').addEventListener('click', () => { download('korochka-zakaz.svg', receiptSVG(state.drawer.items, $('#dName').value.trim() || 'Заказ', $('#dNote').value.trim())); toast('SVG-чек заказа сохранён', 'ok'); });
+    $('#dDelete').addEventListener('click', () => { const id = state.drawer.id; closeDrawer(); if (id) deleteOrders([id]); });
+
+    $('#burger').addEventListener('click', e => { const open = $('#mnav').classList.toggle('is-open'); e.currentTarget.setAttribute('aria-expanded', String(open)); });
+    $('#mnav').addEventListener('click', e => { if (e.target.tagName === 'A') { $('#mnav').classList.remove('is-open'); $('#burger').setAttribute('aria-expanded', 'false'); } });
+
+    document.addEventListener('keydown', e => {
+      const tag = (e.target.tagName || '').toLowerCase();
+      const typing = tag === 'input' || tag === 'select' || tag === 'textarea';
+      if (e.key === 'Escape') { if (!$('#drawer').hidden) closeDrawer(); $('#mnav').classList.remove('is-open'); return; }
+      if (typing) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoBox(); return; }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['1', '2', '3'].includes(e.key) && ITEMS[+e.key - 1]) { Sound.resume(); addItem(ITEMS[+e.key - 1].key); }
+      else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); for (let i = SLOTS - 1; i >= 0; i--) if (state.cells[i]) { removeAt(i); break; } }
+      else if (e.key.toLowerCase() === 'r' || e.key.toLowerCase() === 'к') randomFill();
+    });
+    window.addEventListener('pointerdown', () => Sound.resume(), { once: true });
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        $('#topbar').classList.toggle('is-scrolled', window.scrollY > 12);
+        const t = $('.ticket'); if (t && !RM && window.innerWidth > 1279) t.style.transform = `rotate(-1.4deg) translateY(${Math.min(26, window.scrollY * .05)}px)`;
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* ---------- фон и появление ---------- */
+  function ambient() {
+    if (RM) return;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 18; i++) {
+      const m = document.createElement('span'); m.className = 'mote'; const s = rnd(2, 5);
+      m.style.cssText = `left:${rnd(0, 100)}%;width:${s}px;height:${s}px;opacity:${rnd(.3, .9)};animation-duration:${rnd(20, 44)}s;animation-delay:${-rnd(0, 40)}s`;
+      frag.appendChild(m);
+    }
+    $('#motes').appendChild(frag);
+  }
+  function observers() {
+    if (!('IntersectionObserver' in window)) { $$('.reveal').forEach(e => e.classList.add('is-in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { threshold: .1 });
+    $$('.reveal').forEach(e => io.observe(e));
+    const links = $$('#nav a');
+    const so = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+    ['studio', 'vitrina', 'journal', 'dno', 'check'].forEach(id => { const el = document.getElementById(id); if (el) so.observe(el); });
+  }
+
+  /* ---------- старт ---------- */
+  async function boot() {
+    let boot = null;
+    try { boot = await api('api/bootstrap'); } catch (e) { boot = null; }
+    if (boot && boot.catalog) { D = Object.assign({}, FALLBACK, boot.catalog); state.mode = 'server'; }
+    else {
+      try { const r = await fetch('data.json', { cache: 'no-store' }); if (r.ok) D = Object.assign({}, FALLBACK, await r.json()); } catch (e) {}
+      state.mode = 'local';
+    }
+    ITEMS = D.items; BY = Object.fromEntries(ITEMS.map(i => [i.key, i]));
+    ST = Object.fromEntries(D.statuses.map(s => [s.id, s]));
+    SLOTS = D.slots || 4; DEF = Object.assign({}, FALLBACK.defaults, D.defaults || {});
+    state.cells = new Array(SLOTS).fill(null); state.set = Object.assign({}, DEF);
+
+    buildStatic(); buildShowcase(); ambient();
+    const hadLocal = loadLocal();
+    if (!hadLocal) (D.seed || []).forEach(s => { if (s.index >= 0 && s.index < SLOTS && BY[s.key]) state.cells[s.index] = { key: s.key, uid: ++state.uid }; });
+
+    if (state.mode === 'server') state.orders = boot.orders || [];
+    else {
+      try { const raw = localStorage.getItem(LS + '.orders'); state.orders = raw ? JSON.parse(raw) : seedOrders(); }
+      catch (e) { state.orders = seedOrders(); }
+      localOrdersSave();
+    }
+    state.orders.forEach(o => { o.items = (o.items || []).filter(k => BY[k]).slice(0, SLOTS); if (!ST[o.status]) o.status = 'new'; });
+
+    applySettings(); lastTotal = total(); renderBox();
+    $('#totalValue').textContent = rub(total());
+    $('#receiptDate').textContent = stamp();
+    $('#orderSearch').value = state.filters.q;
+    renderOrders(); bind(); observers();
+
+    const pill = $('#apiPill');
+    pill.textContent = state.mode === 'server' ? 'app.py · сервер' : 'локальный режим';
+    pill.classList.add(state.mode === 'server' ? 'is-ok' : 'is-warn');
+    $('#syncNote').textContent = state.mode === 'server'
+      ? 'Заказы пишутся в orders.json рядом с app.py — перезагрузите страницу, они останутся на месте.'
+      : 'Сервер не запущен: заказы хранятся в этом браузере. Запустите python app.py, чтобы включить общее хранилище.';
+    setTimeout(() => toast(state.mode === 'server' ? 'Журнал подключён к app.py' : 'Локальный режим — запустите python app.py для общего журнала', state.mode === 'server' ? 'ok' : 'bad'), 1200);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+</body>
+</html>
